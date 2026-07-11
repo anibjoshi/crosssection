@@ -5,14 +5,26 @@
   "question": "Where does all the air go?",
   "narrative": "With the nacelle ghosted away, the split is visible. Roughly nine parts of air take the cool blue path through the bypass duct for every one part that enters the core. The bypass stream is barely accelerated but enormous; the core stream is small but leaves fast and hot. Adding a gentle push to a huge mass of air is the fuel-efficient way to make thrust at airliner speeds — that is the entire business case for the big fan.",
   "claims": ["turbofan.bypass-thrust", "fan.propulsive-efficiency", "thrust.newton"],
+  "deepDive": [
+    {
+      "heading": "Propulsive efficiency, quantified",
+      "body": "η_p = 2/(1 + V_jet/V₀) for a fully expanded stream. At cruise the CST-900 flies at V₀ ≈ 231 m/s. The bypass jet leaves at ≈ 352 m/s, giving that stream η_p ≈ 0.79; the core jet leaves at ≈ 492 m/s, giving only ≈ 0.64. The engine-level value works out to ≈ 0.76 — and the fan stream carries 80% of the thrust. Every generation of engines pushes bypass ratio higher precisely to drag V_jet down toward V₀; the limits are fan diameter, weight, and nacelle drag.",
+      "claims": ["efficiency.propulsive", "thrust.equation-full"]
+    },
+    {
+      "heading": "The fan is a transonic machine",
+      "body": "Gentle in effect does not mean gentle in mechanism. At design speed the fan tips sweep over 400 m/s — supersonic relative to the incoming air once flight speed is added vectorially. A shock system standing on each blade does a useful share of the pressure rise; wide chords and sweep keep it stable and quiet. This is why fan aerodynamics, not just fan size, defines a modern engine program.",
+      "claims": ["fan.tip-transonic", "cycle.compressor-work"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
-    "start": { "position": [4.8, 1.4, 2.4], "target": [0, 0, 2.6] },
-    "end": { "position": [3.6, 0.8, 3.6], "target": [0, 0, 2.8] }
+    "start": { "position": [4.6, 1.5, 0.4], "target": [0, 0, 1.8] },
+    "end": { "position": [3.4, 0.8, 2.2], "target": [0, 0, 2.2] }
   },
   "sceneState": {
-    "opacity": { "nacelle": 0.06, "fan-case": 0.25 },
-    "highlight": ["bypass-duct", "core-cowl"],
+    "opacity": { "nacelle": 0.06, "bypass-nozzle": 0.06, "fan-case": 0.25, "bypass-duct": 0.15 },
+    "highlight": ["core-cowl"],
     "airflow": { "visible": true, "speed": 1, "split": true }
   }
 }

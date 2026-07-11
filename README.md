@@ -35,10 +35,19 @@ npm run build      # typecheck + production build
 
 ## Current state (MVP skeleton)
 
-- Component graph with 24 assemblies / ~70 named nodes, NASA-style station numbers
+- Component graph with 25 assemblies / 79 named nodes, NASA-style station numbers
 - 8 scroll chapters (cruise → two streams → follow-the-air → compressor
   explosion → combustor → two spools → turbine blade → takeoff)
-- 12 sourced claims (FAA-H-8083-32B, NASA Glenn Beginner's Guide)
+- 29 sourced claims (FAA-H-8083-32B, NASA Glenn, Mattingly, Hill & Peterson,
+  Cumpsty), levels from introductory to advanced
+- **Two audience modes**: Overview (lay narrative) and Engineering
+  (undergraduate deep dives with derivations, stage loading, power balances,
+  cooling technology, surge, choked flow)
+- **Derived thermodynamics**: `engine-design.json` → `npm run cycle` →
+  `cycle.json`; a real parametric cycle analysis computes every station
+  temperature/pressure, thrust split, TSFC, and the efficiency chain
+  (docs/cst-900-design.md). The validator fails on stale numbers.
+- Live station HUD (Tt/pt readout) while riding the flow path in chapter 3
 - **Placeholder engine generated procedurally from the graph** — spinning
   spools, exploding compressor, split bypass/core airflow particles
 - Sources panel in every chapter

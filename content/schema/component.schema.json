@@ -57,7 +57,7 @@
             "type": "object",
             "required": ["type"],
             "properties": {
-              "type": { "enum": ["shell", "bladeRows", "shaft", "box", "radialArray", "torusSet"] }
+              "type": { "enum": ["shell", "bladeRows", "shaft", "box", "radialArray", "torusSet", "nacelleCowl", "chevronNozzle"] }
             }
           }
         }

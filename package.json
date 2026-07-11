@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "validate": "node scripts/validate-content.mjs"
+    "validate": "node scripts/validate-content.mjs",
+    "cycle": "node scripts/derive-cycle.mjs --write"
   },
   "dependencies": {
     "three": "^0.185.1"

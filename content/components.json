@@ -31,7 +31,7 @@
       "description": "Aerodynamic outer cowl. Forms the inlet lip and the outer wall of the bypass duct.",
       "stations": ["1"],
       "nodes": [{ "pattern": "nacelle", "count": 1 }],
-      "placeholder": { "type": "shell", "zStart": -0.2, "zEnd": 4.4, "rStart": 1.72, "rEnd": 1.52, "color": "#b8bec7", "roughness": 0.35 }
+      "placeholder": { "type": "nacelleCowl", "zStart": -0.25, "zEnd": 3.4, "rLip": 1.66, "rMax": 1.8, "rExit": 1.55, "color": "#e6e9ec", "roughness": 0.22 }
     },
     {
       "id": "fan-case",
@@ -56,8 +56,9 @@
       ],
       "placeholder": {
         "type": "bladeRows", "role": "rotor", "zStart": 0.72, "zEnd": 0.72, "rows": 1,
-        "rInner": 0.3, "rOuterStart": 1.5, "rOuterEnd": 1.5, "blades": 22, "chord": 0.3,
-        "color": "#aeb8c4", "spinner": { "zStart": 0.28, "zEnd": 0.72, "rStart": 0.02, "rEnd": 0.3 }
+        "rInner": 0.32, "rOuterStart": 1.5, "rOuterEnd": 1.5, "blades": 22, "chord": 0.42,
+        "style": "compositeFan", "color": "#23262b",
+        "spinner": { "zStart": 0.18, "zEnd": 0.74, "rStart": 0.02, "rEnd": 0.32 }
       }
     },
     {
@@ -68,7 +69,7 @@
       "description": "Annular duct between the core cowl and nacelle carrying the fan (bypass) stream to the bypass nozzle.",
       "stations": ["13"],
       "nodes": [{ "pattern": "bypass_duct", "count": 1 }],
-      "placeholder": { "type": "shell", "zStart": 1.05, "zEnd": 4.2, "rStart": 1.5, "rEnd": 1.36, "color": "#5b7fa6", "roughness": 0.6, "opacity": 0.25 }
+      "placeholder": { "type": "shell", "zStart": 1.05, "zEnd": 3.5, "rStart": 1.5, "rEnd": 1.42, "color": "#5b7fa6", "roughness": 0.6, "opacity": 0.25 }
     },
     {
       "id": "core-cowl",
@@ -78,7 +79,7 @@
       "description": "Inner wall of the bypass duct; encloses the gas-generator core.",
       "stations": [],
       "nodes": [{ "pattern": "core_cowl", "count": 1 }],
-      "placeholder": { "type": "shell", "zStart": 1.05, "zEnd": 4.6, "rStart": 0.62, "rEnd": 0.52, "color": "#9aa1aa", "roughness": 0.45 }
+      "placeholder": { "type": "shell", "zStart": 1.05, "zEnd": 4.6, "rStart": 0.72, "rEnd": 0.66, "style": "metal", "color": "#c9cdd2", "roughness": 0.3 }
     },
     {
       "id": "lpc",
@@ -231,7 +232,7 @@
         { "pattern": "core_nozzle", "count": 1 },
         { "pattern": "exhaust_plug", "count": 1 }
       ],
-      "placeholder": { "type": "shell", "zStart": 4.9, "zEnd": 5.7, "rStart": 0.5, "rEnd": 0.33, "color": "#6e6862", "roughness": 0.4, "plug": { "zStart": 4.9, "zEnd": 5.9, "rStart": 0.22, "rEnd": 0.02 } }
+      "placeholder": { "type": "shell", "zStart": 4.75, "zEnd": 5.7, "rStart": 0.66, "rEnd": 0.33, "style": "heatTint", "color": "#b8bcc2", "roughness": 0.35, "plug": { "zStart": 4.9, "zEnd": 5.9, "rStart": 0.22, "rEnd": 0.02 } }
     },
     {
       "id": "bypass-nozzle",
@@ -241,7 +242,7 @@
       "description": "Annular exit at the nacelle trailing edge where the bypass stream leaves the engine — the source of most of the thrust.",
       "stations": [],
       "nodes": [{ "pattern": "bypass_nozzle", "count": 1 }],
-      "placeholder": { "type": "shell", "zStart": 4.2, "zEnd": 4.52, "rStart": 1.4, "rEnd": 1.28, "color": "#7e8791", "roughness": 0.4 }
+      "placeholder": { "type": "chevronNozzle", "zStart": 3.35, "zEnd": 3.98, "rStart": 1.56, "rEnd": 1.38, "chevrons": 18, "amp": 0.17, "color": "#dfe3e7", "roughness": 0.25 }
     },
     {
       "id": "accessory-gearbox",
@@ -251,7 +252,7 @@
       "description": "Gearbox driven off the high-pressure shaft via a tower shaft; powers pumps and generators, and accepts starter torque.",
       "stations": [],
       "nodes": [{ "pattern": "accessory_gearbox", "count": 1 }],
-      "placeholder": { "type": "box", "center": [0, -1.68, 0.95], "size": [0.55, 0.26, 0.65], "color": "#6f7680" }
+      "placeholder": { "type": "box", "center": [0, -1.64, 0.95], "size": [0.5, 0.13, 0.6], "color": "#6f7680" }
     },
     {
       "id": "starter",
@@ -261,7 +262,7 @@
       "description": "Air-turbine starter on the gearbox; spins the high-pressure spool for engine start.",
       "stations": [],
       "nodes": [{ "pattern": "starter", "count": 1 }],
-      "placeholder": { "type": "box", "center": [0.32, -1.64, 1.38], "size": [0.22, 0.22, 0.3], "color": "#5f6670" }
+      "placeholder": { "type": "box", "center": [0.3, -1.6, 1.38], "size": [0.2, 0.12, 0.28], "color": "#5f6670" }
     },
     {
       "id": "pylon",
@@ -271,7 +272,7 @@
       "description": "Structure transferring engine thrust and weight to the wing.",
       "stations": [],
       "nodes": [{ "pattern": "pylon", "count": 1 }],
-      "placeholder": { "type": "box", "center": [0, 1.78, 2.6], "size": [0.32, 0.85, 2.2], "color": "#aab0b8" }
+      "placeholder": { "type": "box", "center": [0, 1.75, 2.9], "size": [0.26, 1.4, 2.6], "color": "#aab0b8" }
     },
     {
       "id": "sensors",

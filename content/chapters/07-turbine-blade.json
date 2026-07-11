@@ -5,6 +5,24 @@
   "question": "Why don't the turbine blades melt?",
   "narrative": "The gas hitting the first turbine rows can be hotter than the melting point of the metal they are made from. The blades survive by never truly touching that gas: cooler air, borrowed from the compressor, flows through serpentine passages inside each blade and bleeds out through rows of tiny holes, forming a thin moving film that shields the surface. Every blade is simultaneously an engine part and its own air-conditioning system. A full cutaway of these internal passages is this experience's next act.",
   "claims": ["turbine.blade-cooling", "turbine.energy-extraction"],
+  "deepDive": [
+    {
+      "heading": "The temperature gap",
+      "body": "The CST-900's cruise T_t4 is 1480 K, and takeoff runs hotter still — while nickel superalloys lose useful strength beyond roughly 1200–1300 K of metal temperature. The difference is bridged by an engineered thermal defense: compressor bleed air (≈ 790 K — 'cool' only by comparison) fed through the blade's internal serpentine passages, impingement jets chilling the leading edge from inside, film-cooling holes laying a protective boundary layer over the surface, and a ceramic thermal-barrier coating adding a final few hundred kelvin of margin.",
+      "claims": ["turbine.cooling-tech", "turbine.blade-cooling", "cycle.t4-limit"],
+      "stations": ["4", "4.5"]
+    },
+    {
+      "heading": "Single crystals against creep",
+      "body": "Temperature alone is not the enemy — temperature under load is. Each HPT blade carries a centrifugal pull measured in tons while soaking in hot gas, and over thousands of hours metal under those conditions slowly stretches: creep. Grain boundaries are where creep and cracking start, so the blades are cast as single crystals of nickel-base superalloy — one grain, no boundaries — a materials technology as decisive for engine capability as any aerodynamic idea.",
+      "claims": ["materials.single-crystal"]
+    },
+    {
+      "heading": "The choked gate",
+      "body": "The first nozzle-guide-vane row runs choked: sonic flow at its throat. Once choked, the corrected mass flow ṁ√T_t4/p_t4 through the core is fixed by that throat area, no matter what happens downstream. Engine designers exploit this: the NGV throat becomes a master valve that sets the match between compressor, combustor, and turbine across the whole operating range.",
+      "claims": ["turbine.choked-ngv"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
     "start": { "position": [1.3, 0.5, 3.3], "target": [0.1, 0.05, 3.85] },

@@ -50,7 +50,7 @@ class Stream {
     geo.setAttribute("position", this.positions);
     geo.setAttribute("color", this.colors);
     const mat = new THREE.PointsMaterial({
-      size: 0.04,
+      size: 0.032,
       vertexColors: true,
       transparent: true,
       opacity: 0.85,

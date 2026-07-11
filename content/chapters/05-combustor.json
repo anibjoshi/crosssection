@@ -5,6 +5,25 @@
   "question": "Why doesn't the combustion blow back out the front?",
   "narrative": "Between these fourteen injectors, fuel mist burns in one continuous, anchored flame — not a series of explosions. The compressor upstream holds the door shut: air pressure is highest at the combustor's entrance, so the burning gas can only move rearward, downhill in pressure, toward the turbine. And only part of the air is actually burned. The rest streams through holes in the liner walls, wrapping the flame in a moving blanket of cooler air that the metal hides behind.",
   "claims": ["combustor.continuous", "combustor.cooling-dilution"],
+  "deepDive": [
+    {
+      "heading": "Zones, not chaos",
+      "body": "The liner is a flow-management device. Swirlers around each injector spin the incoming air into a recirculating bubble — a region of low velocity where the flame can anchor despite the stream rushing past. That primary zone runs near stoichiometric for robust burning; secondary holes admit air to complete combustion; dilution holes downstream tailor the exit temperature distribution (the pattern factor) so no turbine vane sees a damaging hot streak.",
+      "claims": ["combustor.zones", "combustor.cooling-dilution"]
+    },
+    {
+      "heading": "The fuel–air budget",
+      "body": "At cruise the CST-900 burns ≈ 1.12 kg of fuel per second into 50 kg/s of core air — a fuel–air ratio of ≈ 0.022, or an overall equivalence ratio near 0.3. Globally the combustor is very lean; locally, in the primary zone, it is close to stoichiometric. The art of combustor design is holding both statements true at once, at every power setting from idle to takeoff, without blowing out or overheating anything.",
+      "claims": ["combustor.continuous", "combustor.zones"],
+      "showFlows": true
+    },
+    {
+      "heading": "Nearly constant pressure",
+      "body": "Brayton-cycle heat addition idealizes to constant pressure, and the hardware comes close: total pressure falls only ≈ 4% from station 3 (1,423 kPa) to station 4 (1,366 kPa) — the cost of the swirlers, mixing jets, and liner losses. The steep pressure hill the compressor built upstream is what forbids upstream flame propagation: the gas has exactly one downhill direction, into the turbine.",
+      "claims": ["combustor.pressure-loss", "cycle.brayton"],
+      "stations": ["3", "4"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
     "start": { "position": [0.85, 0.35, 2.35], "target": [0, 0, 3.3] },
@@ -12,7 +31,7 @@
   },
   "sceneState": {
     "opacity": {
-      "nacelle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0.05, "pylon": 0,
+      "nacelle": 0, "bypass-nozzle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0.05, "pylon": 0,
       "combustor-casing": 0.15, "accessory-gearbox": 0, "starter": 0,
       "fan": 0.06, "lpc": 0.08, "lpc-stators": 0, "hpc": 0.12, "hpc-stators": 0,
       "lpt": 0.35, "lpt-stators": 0.12, "bearings": 0.25, "sensors": 0.3

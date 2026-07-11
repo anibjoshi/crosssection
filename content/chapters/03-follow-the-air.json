@@ -5,13 +5,26 @@
   "question": "What happens to air that enters the core?",
   "narrative": "Shrink down and ride the core stream. Past the fan (station 2), through the booster and into the high-pressure compressor, the air is squeezed into a narrowing corridor. At the combustor (station 4) it picks up energy from burning fuel, then gives most of that energy back to the turbines before escaping out the nozzle (station 8). Engineers number these waypoints so that every pressure and temperature has an address along the journey you are taking right now.",
   "claims": ["stations.numbering", "thrust.newton"],
+  "deepDive": [
+    {
+      "heading": "Station numbering",
+      "body": "The industry labels the flow path with standard station numbers (SAE ARP 755 style): 0 free stream, 2 fan face, 2.5 between the compressors, 3 compressor exit, 4 combustor exit, 4.5 between the turbines, 5 turbine exit, 8 nozzle throat, with 1x for the bypass stream. Cycle analysis is bookkeeping between these addresses. As you scroll, the readout at the top of the screen shows the CST-900's computed total temperature and pressure at each station you pass.",
+      "claims": ["stations.numbering"],
+      "stations": ["0", "2", "13", "2.5", "3", "4", "4.5", "5", "8"]
+    },
+    {
+      "heading": "Reading the trends",
+      "body": "Two curves tell the whole story. Total pressure climbs ×40 from fan face to station 3 (≈ 36 → 1,423 kPa), drops ~4% through the combustor, then is spent almost entirely across the turbines and nozzle. Total temperature climbs modestly with compression work (245 → 789 K — every kelvin bought with shaft power), jumps to 1480 K in the combustor, then falls as the turbines cash energy out. Pressure peaks at 3; temperature peaks at 4. Where those peaks sit is the Brayton cycle in one glance.",
+      "claims": ["cycle.brayton", "combustor.pressure-loss", "cycle.compressor-work"]
+    }
+  ],
   "camera": {
     "mode": "travel",
-    "start": { "position": [1.1, 0.4, -1.4], "target": [0, 0, 0] },
-    "travel": { "zFrom": -1.4, "zTo": 6.2, "offset": [1.1, 0.35] }
+    "start": { "position": [0.62, 0.2, -1.4], "target": [0, 0, 0] },
+    "travel": { "zFrom": -1.4, "zTo": 6.2, "offset": [0.62, 0.2] }
   },
   "sceneState": {
-    "opacity": { "nacelle": 0.05, "fan-case": 0.1, "bypass-duct": 0.08, "core-cowl": 0.12, "combustor-casing": 0.25, "pylon": 0.05 },
+    "opacity": { "nacelle": 0.05, "bypass-nozzle": 0.05, "fan-case": 0.1, "bypass-duct": 0.08, "core-cowl": 0.12, "combustor-casing": 0.25, "pylon": 0.05 },
     "airflow": { "visible": true, "speed": 0.45, "split": true }
   }
 }

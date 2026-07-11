@@ -67,10 +67,127 @@
     "sceneNodes": ["fan_rotor", "core_nozzle", "bypass_nozzle"]
   },
   {
+    "id": "thrust.equation-full",
+    "claim": "Net thrust of a separate-flow turbofan sums each stream's momentum-flux excess over the ram drag it brings aboard: F = ṁ₁₃(V₁₃ − V₀) + (ṁ₅V₅ − ṁ_core·V₀), plus a pressure–area term for any nozzle that is not fully expanded.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Thrust Equation",
+        "section": "General Thrust Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Elements of Gas Turbine Propulsion",
+        "authors": "J. D. Mattingly",
+        "publisher": "McGraw-Hill (1996); AIAA Education Series reprint",
+        "section": "Parametric cycle analysis of turbofan engines"
+      }
+    ],
+    "sceneNodes": ["bypass_nozzle", "core_nozzle", "fan_rotor"]
+  },
+  {
+    "id": "efficiency.propulsive",
+    "claim": "For a fully expanded jet, propulsive efficiency is η_p = 2/(1 + V_jet/V₀): the closer the exhaust velocity is to flight velocity, the less kinetic energy is thrown away in the wake — which is why producing thrust from a large, gently accelerated stream wins.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Mechanics and Thermodynamics of Propulsion",
+        "authors": "P. G. Hill, C. R. Peterson",
+        "publisher": "Addison-Wesley, 2nd ed. (1992)",
+        "section": "Performance of propulsion engines: propulsion efficiency"
+      },
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "The creation of thrust; propulsive efficiency"
+      }
+    ],
+    "sceneNodes": ["bypass_duct", "fan_rotor", "bypass_nozzle"]
+  },
+  {
+    "id": "cycle.brayton",
+    "claim": "The core executes a Brayton cycle: near-adiabatic compression, near-constant-pressure heat addition, and adiabatic expansion. Net work is available because expansion takes place at a higher temperature than compression, so the turbines recover more work per unit pressure drop than the compressor spent per unit pressure rise.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Turbine Engine Thermodynamic Cycle — Brayton Cycle",
+        "section": "Brayton Cycle",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/brayton.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: gas turbine operating principles",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpc_rotor_*", "combustor_liner", "hpt_rotor_*", "core_nozzle"]
+  },
+  {
+    "id": "cycle.compressor-work",
+    "claim": "Compressor work per unit mass follows from the total-temperature rise, w = c_p·ΔT_t, where for adiabatic efficiency η_c the rise is ΔT_t = T_t,in·[π^((γ−1)/γ) − 1]/η_c. Pressure ratio is bought with shaft power, and imperfection shows up as extra temperature.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Compressor Thermodynamics",
+        "section": "Compressor Thermodynamics",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/compth.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Elements of Gas Turbine Propulsion",
+        "authors": "J. D. Mattingly",
+        "publisher": "McGraw-Hill (1996); AIAA Education Series reprint",
+        "section": "Component performance: compressor and fan"
+      }
+    ],
+    "sceneNodes": ["hpc_rotor_*", "hp_shaft"]
+  },
+  {
+    "id": "cycle.t4-limit",
+    "claim": "Turbine inlet temperature T_t4 is the cycle's binding constraint: both thermal efficiency and specific work improve as T_t4 and overall pressure ratio rise together, so allowable turbine metal temperature — set by materials and cooling — effectively caps engine capability.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "The gas turbine cycle; design constraints"
+      },
+      {
+        "type": "book",
+        "title": "Mechanics and Thermodynamics of Propulsion",
+        "authors": "P. G. Hill, C. R. Peterson",
+        "publisher": "Addison-Wesley, 2nd ed. (1992)",
+        "section": "Thermodynamics of aircraft jet engines"
+      }
+    ],
+    "sceneNodes": ["combustor_liner", "hpt_stator_1", "hpt_rotor_*"]
+  },
+  {
     "id": "stations.numbering",
-    "claim": "Positions along the engine flow path are labeled with standard station numbers (2 at the fan face, 3 at compressor exit, 4 at combustor exit, 5 at turbine exit, 8 at the nozzle throat), which lets every quantity be tied to a location.",
+    "claim": "Positions along the engine flow path are labeled with standard station numbers (2 at the fan face, 3 at compressor exit, 4 at combustor exit, 5 at turbine exit, 8 at the nozzle throat; 13 for the bypass stream), so every pressure, temperature, and area has an unambiguous address.",
     "level": "intermediate",
     "sources": [
+      {
+        "type": "book",
+        "title": "Elements of Gas Turbine Propulsion",
+        "authors": "J. D. Mattingly",
+        "publisher": "McGraw-Hill (1996); AIAA Education Series reprint",
+        "section": "Engine station numbering (per SAE ARP 755)"
+      },
       {
         "title": "NASA Glenn Research Center, EngineSim (station-numbered engine simulator)",
         "section": "EngineSim",
@@ -112,6 +229,87 @@
     "sceneNodes": ["hpc_rotor_*", "hpc_stator_*"]
   },
   {
+    "id": "compressor.stage-pressure-ratio",
+    "claim": "A modern axial compressor stage achieves a pressure ratio of only about 1.2–1.4, limited by how much diffusion the blade rows can sustain before the boundary layers separate; large overall pressure ratios are built by stacking many modest stages in series.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "Axial compressors"
+      },
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: axial-flow compressors (pressure rise per stage)",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpc_rotor_*", "hpc_stator_*"]
+  },
+  {
+    "id": "compressor.continuity",
+    "claim": "Continuity (ṁ = ρAV) dictates the annulus shape: density rises several-fold across the high-pressure compressor while axial velocity is held roughly constant, so the flow area must shrink in inverse proportion to density.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Mechanics and Thermodynamics of Propulsion",
+        "authors": "P. G. Hill, C. R. Peterson",
+        "publisher": "Addison-Wesley, 2nd ed. (1992)",
+        "section": "Axial compressors: annulus design"
+      },
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: axial-flow compressors",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpc_rotor_*", "core_cowl"]
+  },
+  {
+    "id": "compressor.surge",
+    "claim": "Compressor blade rows diffuse flow against an adverse pressure gradient, so off-design incidence can stall them; engines manage this with variable stator vanes, bleed valves, and the split into multiple spools. Full-annulus flow breakdown — surge — violently reverses the flow and must be designed out of the operating envelope.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: compressor stall/surge, variable vanes, and bleed systems",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "Axial compressors: stall and surge"
+      }
+    ],
+    "sceneNodes": ["hpc_stator_*", "hpc_rotor_*"]
+  },
+  {
+    "id": "fan.tip-transonic",
+    "claim": "At design speed the fan tip moves faster than the local speed of sound relative to the incoming air; wide-chord, swept blades manage the resulting shock system, which itself performs a useful share of the compression.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "The fan: transonic blading"
+      }
+    ],
+    "sceneNodes": ["fan_rotor"]
+  },
+  {
     "id": "combustor.continuous",
     "claim": "Combustion in a gas turbine is continuous, not a sequence of explosions: fuel is sprayed and burned in a steadily flowing stream of compressed air.",
     "level": "introductory",
@@ -142,6 +340,50 @@
     "sceneNodes": ["combustor_liner", "combustor_casing", "fuel_injector_*"]
   },
   {
+    "id": "combustor.zones",
+    "claim": "The liner organizes combustion into zones: a swirl-stabilized primary zone runs near stoichiometric so the flame anchors in a recirculating bubble, then secondary air completes combustion and dilution air shapes the exit temperature profile (pattern factor) the turbine will see.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: combustion section (primary and secondary air)",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Mechanics and Thermodynamics of Propulsion",
+        "authors": "P. G. Hill, C. R. Peterson",
+        "publisher": "Addison-Wesley, 2nd ed. (1992)",
+        "section": "Combustors and afterburners"
+      }
+    ],
+    "sceneNodes": ["combustor_liner", "fuel_injector_*"]
+  },
+  {
+    "id": "combustor.pressure-loss",
+    "claim": "Heat addition is nearly constant-pressure: the combustor costs only a few percent of total pressure. The flow keeps moving rearward because the compressor delivers its highest pressure just upstream — the gas always sits on a downhill pressure gradient toward the turbine.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Turbine Engine Thermodynamic Cycle — Brayton Cycle",
+        "section": "Brayton Cycle (constant-pressure heat addition)",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/brayton.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Elements of Gas Turbine Propulsion",
+        "authors": "J. D. Mattingly",
+        "publisher": "McGraw-Hill (1996); AIAA Education Series reprint",
+        "section": "Component performance: main burner total-pressure ratio"
+      }
+    ],
+    "sceneNodes": ["combustor_liner", "combustor_casing"]
+  },
+  {
     "id": "turbine.energy-extraction",
     "claim": "The turbines exist to power the machinery: they extract energy from the hot gas to drive the compressors and fan through the shafts, leaving the remaining energy to produce exhaust thrust.",
     "level": "introductory",
@@ -162,6 +404,87 @@
       }
     ],
     "sceneNodes": ["hpt_rotor_*", "lpt_rotor_*", "lp_shaft", "hp_shaft"]
+  },
+  {
+    "id": "turbine.choked-ngv",
+    "claim": "The first nozzle-guide-vane row normally runs choked, with sonic flow at its throat. That fixes the core's corrected mass flow ṁ√T_t4/(p_t4·A) and makes the NGV throat area one of the master parameters that matches the whole engine.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Mass Flow Choking",
+        "section": "Mass Flow Choking",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/mflchk.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "Turbines and engine matching: choked turbine stators"
+      }
+    ],
+    "sceneNodes": ["hpt_stator_1"]
+  },
+  {
+    "id": "turbine.blade-cooling",
+    "claim": "Gas leaving the combustor can be hotter than the melting point of turbine-blade alloys; blades survive because cooler air bled from the compressor flows through internal passages and out over the blade surface as a protective film.",
+    "level": "qualitative",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: turbine section and blade cooling",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpt_rotor_*", "hpt_stator_*"]
+  },
+  {
+    "id": "turbine.cooling-tech",
+    "claim": "HPT airfoils stack cooling technologies: internal convection through serpentine passages, impingement jets inside the leading edge, film cooling through discrete surface holes, and ceramic thermal-barrier coatings — all fed by compressor bleed air that never passes through the flame.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: turbine blade cooling",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "Turbine blade cooling"
+      }
+    ],
+    "sceneNodes": ["hpt_rotor_*", "hpt_stator_*"]
+  },
+  {
+    "id": "materials.single-crystal",
+    "claim": "High-pressure turbine blades are cast as single crystals of nickel-base superalloy: eliminating grain boundaries removes the easiest paths for creep and cracking under sustained centrifugal load at extreme temperature, and creep life is a primary design constraint.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "Turbine materials: superalloys and single-crystal blades"
+      },
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: turbine section (blade materials and stress)",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpt_rotor_*"]
   },
   {
     "id": "spools.two",
@@ -186,18 +509,69 @@
     "sceneNodes": ["lp_shaft", "hp_shaft", "fan_rotor", "hpc_rotor_*", "hpt_rotor_*", "lpt_rotor_*"]
   },
   {
-    "id": "turbine.blade-cooling",
-    "claim": "Gas leaving the combustor can be hotter than the melting point of turbine-blade alloys; blades survive because cooler air bled from the compressor flows through internal passages and out over the blade surface as a protective film.",
-    "level": "qualitative",
+    "id": "spools.power-balance",
+    "claim": "Steady-state operation is a power balance: the HPT extracts exactly the power the HPC absorbs (less small mechanical losses), and the LPT exactly what the fan and booster absorb. Turbine temperature drops follow directly from equating ṁ·c_p·ΔT_t on each shaft.",
+    "level": "advanced",
     "sources": [
       {
-        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
-        "section": "Chapter 1, Aircraft Engines: turbine section and blade cooling",
-        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "type": "book",
+        "title": "Elements of Gas Turbine Propulsion",
+        "authors": "J. D. Mattingly",
+        "publisher": "McGraw-Hill (1996); AIAA Education Series reprint",
+        "section": "Cycle analysis: turbine–compressor power balance"
+      },
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Propulsion: Turbofan Thrust",
+        "section": "Turbofan Thrust (fan turbine drives the fan)",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/turbfan.html",
         "accessed": "2026-07-10",
         "status": "verified"
       }
     ],
-    "sceneNodes": ["hpt_rotor_*", "hpt_stator_*"]
+    "sceneNodes": ["lp_shaft", "hp_shaft", "hpt_rotor_*", "lpt_rotor_*"]
+  },
+  {
+    "id": "spools.speeds",
+    "claim": "Each spool turns at the speed its aerodynamics prefer: the fan is tip-speed-limited, so the low-pressure spool stays slow, while the high-pressure compressor's smaller radius lets its spool run several times faster on a concentric hollow shaft. The two are coupled only by the gas path.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: dual-spool arrangements (N1/N2)",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Jet Propulsion",
+        "authors": "N. Cumpsty, A. Heyes",
+        "publisher": "Cambridge University Press, 3rd ed. (2015)",
+        "section": "Engine layout: shaft speeds and spool arrangements"
+      }
+    ],
+    "sceneNodes": ["lp_shaft", "hp_shaft"]
+  },
+  {
+    "id": "nozzle.choked",
+    "claim": "A convergent nozzle chokes once its pressure ratio exceeds about 1.9 (for γ = 1.4): the throat locks at Mach 1, mass flow per unit area saturates, and any remaining expansion to ambient pressure happens outside the nozzle, contributing thrust through the pressure term.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Mass Flow Choking",
+        "section": "Mass Flow Choking",
+        "url": "https://www.grc.nasa.gov/www/k-12/airplane/mflchk.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Elements of Gas Turbine Propulsion",
+        "authors": "J. D. Mattingly",
+        "publisher": "McGraw-Hill (1996); AIAA Education Series reprint",
+        "section": "Nozzle performance"
+      }
+    ],
+    "sceneNodes": ["core_nozzle", "bypass_nozzle"]
   }
 ]

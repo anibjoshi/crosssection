@@ -5,6 +5,19 @@
   "question": "How can concentric shafts rotate at different speeds?",
   "narrative": "Strip everything static away and the engine resolves into two machines that never touch. The blue spool: fan, booster, and the rear turbine stages, joined by the long inner shaft, turning relatively slowly because the fan tips must stay below damaging speeds. The red spool: the high-pressure compressor and turbine on a short hollow shaft spinning around the first — much faster, because its small blades want speed. Each spool finds its own natural pace, connected to the other by nothing but flowing gas.",
   "claims": ["spools.two", "turbine.energy-extraction"],
+  "deepDive": [
+    {
+      "heading": "The power balance",
+      "body": "Each shaft is an energy contract enforced every instant the engine runs. The HPT extracts ≈ 22 MW and the HPC absorbs it; the LPT extracts ≈ 24 MW, of which the fan takes ≈ 20 and the booster ≈ 3. Write ṁ·c_p·ΔT_t for both sides of each shaft and the turbine temperature drops fall straight out — that is how the cycle table's stations 4.5 and 5 were computed. No controller balances this; thermodynamics does.",
+      "claims": ["spools.power-balance", "turbine.energy-extraction"],
+      "showShaftPower": true
+    },
+    {
+      "heading": "Two shafts, two speeds",
+      "body": "At design the CST-900's low spool turns ≈ 2,600 rpm and the high spool ≈ 9,200 rpm. The mismatch is aerodynamic: a 3 m fan at 9,000 rpm would have hypersonic tips, and a 0.9 m compressor drum at 2,600 rpm would barely compress. Concentric shafts let each machine live at its own best speed — the inner shaft threading the entire core to reach the fan, the hollow outer shaft spinning around it with bearings and gas as their only mediators.",
+      "claims": ["spools.speeds", "spools.two"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
     "start": { "position": [4.6, 2.0, 0.8], "target": [0, 0, 2.7] },

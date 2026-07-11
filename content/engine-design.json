@@ -1,0 +1,51 @@
+{
+  "$comment": "CST-900 design-point specification. These are the DECLARED parameters of the fictional engine; everything quantitative shown in the app is derived from them by scripts/derive-cycle.mjs (npm run cycle). Rationale and methodology: docs/cst-900-design.md",
+  "designPoint": {
+    "condition": "cruise",
+    "altitude_m": 10668,
+    "mach": 0.78,
+    "atmosphere": "ISA"
+  },
+  "massFlow_kg_s": 500,
+  "bypassRatio": 9.0,
+  "fanPressureRatio": 1.6,
+  "boosterPressureRatio": 1.9,
+  "hpcPressureRatio": 13.2,
+  "turbineInletTemp_K": 1480,
+  "fuel": {
+    "name": "Jet A (generic)",
+    "lhv_J_kg": 42800000
+  },
+  "efficiencies": {
+    "inletRecovery": 0.995,
+    "fanAdiabatic": 0.88,
+    "boosterAdiabatic": 0.89,
+    "hpcAdiabatic": 0.87,
+    "hptAdiabatic": 0.9,
+    "lptAdiabatic": 0.91,
+    "burnerEfficiency": 0.995,
+    "burnerPressureRatio": 0.96,
+    "mechanical": 0.99,
+    "coreNozzlePressureRatio": 0.985,
+    "bypassNozzlePressureRatio": 0.985
+  },
+  "gas": {
+    "cold": { "gamma": 1.4, "cp_J_kgK": 1004.5 },
+    "hot": { "gamma": 1.33, "cp_J_kgK": 1156 },
+    "R_J_kgK": 287.05
+  },
+  "stageCounts": {
+    "fan": 1,
+    "booster": 3,
+    "hpc": 9,
+    "hpt": 2,
+    "lpt": 5
+  },
+  "spools": {
+    "n1DesignRpm": 2600,
+    "n2DesignRpm": 9200
+  },
+  "geometry": {
+    "fanDiameter_m": 3.0
+  }
+}

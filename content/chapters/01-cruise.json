@@ -5,6 +5,20 @@
   "question": "Why is this giant fan here?",
   "narrative": "Ten kilometers up, this machine hangs from the wing doing something counterintuitive: most of the air it swallows never touches fire. Watch the particles — the blue stream pours around the core, not through it. The huge fan at the front is not decoration and not just an intake. It IS the engine's main propeller, and the hot machinery buried in the middle exists mostly to spin it.",
   "claims": ["turbofan.architecture", "turbofan.bypass-thrust"],
+  "deepDive": [
+    {
+      "heading": "Where these numbers come from",
+      "body": "Every quantity in this experience is derived, not quoted: the CST-900 is a fictional engine defined by declared design parameters (bypass ratio 9, fan pressure ratio 1.6, OPR ≈ 40, T_t4 = 1480 K) and evaluated by a standard parametric cycle analysis at its design point — Mach 0.78 at 10,668 m, ISA. Adiabatic component efficiencies, distinct hot and cold gas properties, shaft power balances. The full derivation is reproducible from the repository (engine-design.json → cycle.json).",
+      "claims": ["thrust.equation-full"],
+      "showFlows": true
+    },
+    {
+      "heading": "The division of labor",
+      "body": "Treat the machine as two coupled systems. The core is a gas generator: its product is shaft power plus a modest residual jet. The fan is the propulsor: it converts that shaft power into momentum flux spread across a huge mass flow. At cruise the CST-900 moves 500 kg of air per second, and 450 kg/s of it — nine-tenths — only ever meets the fan.",
+      "claims": ["turbofan.architecture"],
+      "stations": ["0", "2", "13"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
     "start": { "position": [5.5, 2.2, -3.2], "target": [0, 0, 2.6] },

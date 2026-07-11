@@ -19,9 +19,22 @@ Never invent a node name in code or content without adding it to the graph.
 ## Before committing
 
 ```bash
-npm run validate   # content cross-reference gate — must pass
+npm run validate   # content cross-reference gate + cycle freshness — must pass
 npm run build      # tsc --noEmit + vite build — must pass
 ```
+
+## Quantitative content
+
+- Every number shown in the app derives from `content/engine-design.json` via
+  `npm run cycle` → `content/cycle.json` (parametric cycle analysis,
+  scripts/derive-cycle.mjs). Never hand-write thermodynamic values.
+- Data tables render straight from cycle.json; deep-dive prose may quote
+  rounded cycle values, but if engine-design.json changes you must re-check
+  that prose by hand — the validator only enforces cycle.json freshness.
+- Two audience modes: every chapter has a lay `narrative` plus engineering
+  `deepDive` blocks (undergraduate level). Keep both in sync when content
+  changes; deep dives may reference stations/flows/performance tables
+  declaratively instead of embedding numbers.
 
 ## Content rules
 

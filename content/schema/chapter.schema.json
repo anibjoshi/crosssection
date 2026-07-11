@@ -12,6 +12,29 @@
     "question": { "type": "string", "description": "The hook question this chapter answers." },
     "narrative": { "type": "string", "minLength": 50 },
     "claims": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "deepDive": {
+      "type": "array",
+      "description": "Engineering-mode blocks: undergraduate-level treatment rendered when the audience toggle is set to Engineering.",
+      "items": {
+        "type": "object",
+        "required": ["heading", "body"],
+        "additionalProperties": false,
+        "properties": {
+          "heading": { "type": "string" },
+          "body": { "type": "string", "minLength": 50 },
+          "claims": { "type": "array", "items": { "type": "string" } },
+          "stations": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Station ids whose cycle values are rendered as a table under this block."
+          },
+          "showPerformance": { "type": "boolean" },
+          "showFlows": { "type": "boolean" },
+          "showShaftPower": { "type": "boolean" },
+          "showCompression": { "type": "boolean" }
+        }
+      }
+    },
     "camera": {
       "type": "object",
       "required": ["mode", "start"],

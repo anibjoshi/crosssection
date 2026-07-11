@@ -5,13 +5,38 @@
   "question": "How can you squeeze air that is already moving?",
   "narrative": "Pull the compressor apart and the trick shows itself: it alternates. Spinning rotor rows fling the air faster; fixed stator rows catch that speed and trade it for pressure, straightening the flow for the next stage. Do this fourteen times and the air arrives at the combustor dozens of times denser than it entered — which is why the flow path visibly narrows toward the back. No single stage does anything dramatic. The compression is won by relentless repetition.",
   "claims": ["compressor.rotor-stator", "compressor.area-contraction"],
+  "deepDive": [
+    {
+      "heading": "Stage loading: why fourteen stages",
+      "body": "In the rotor's rotating frame, and again in each stator, the flow must diffuse — decelerate against a rising pressure. Boundary layers tolerate only so much of that before separating, which caps a conventional stage near π ≈ 1.3–1.4. The CST-900's HPC averages 1.33 per stage; compound nine of them and you get 13.2. The booster's three stages average a gentler 1.24. Compression is a series game: the exponent does the work.",
+      "claims": ["compressor.stage-pressure-ratio", "compressor.rotor-stator"],
+      "showCompression": true
+    },
+    {
+      "heading": "Continuity and the shrinking annulus",
+      "body": "Mass must be conserved: ṁ = ρAV. Axial velocity is held roughly constant through the machine (blade rows are designed around it), while density rises nearly sixfold across the HPC alone. The annulus area must therefore fall by almost the same factor — which is exactly the taper you see in the exploded rows. The geometry is the continuity equation made visible.",
+      "claims": ["compressor.continuity", "compressor.area-contraction"],
+      "stations": ["2.5", "3"]
+    },
+    {
+      "heading": "The temperature ledger",
+      "body": "Compression is paid for in shaft power and recorded in temperature: w = c_p·ΔT_t. Across the HPC the total temperature rises ≈ 439 K, which at 50 kg/s of core flow is ≈ 22 MW absorbed — continuously, at cruise, by a drum of blades you could almost wrap your arms around. Adiabatic efficiency of 0.87 means about 13% more temperature rise than an ideal machine would need for the same pressure ratio.",
+      "claims": ["cycle.compressor-work"],
+      "showShaftPower": true
+    },
+    {
+      "heading": "Off-design: stall, surge, and variable geometry",
+      "body": "All of this balance holds at design speed. Spool down and the front stages see too much incidence while the rear stages see too little — the classic route to blade stall and, at worst, surge: a violent, full-annulus flow reversal. Real machines defend themselves with variable stator vanes that re-aim the front stages, bleed valves that dump excess air mid-compressor, and the two-spool split itself, which lets each block seek its own speed.",
+      "claims": ["compressor.surge", "spools.two"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
     "start": { "position": [3.3, 1.6, 0.7], "target": [0, 0, 2.1] },
     "end": { "position": [2.9, 1.1, 3.7], "target": [0, 0, 2.3] }
   },
   "sceneState": {
-    "opacity": { "nacelle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0.06, "pylon": 0, "combustor-casing": 0.3, "accessory-gearbox": 0, "starter": 0 },
+    "opacity": { "nacelle": 0, "bypass-nozzle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0.06, "pylon": 0, "combustor-casing": 0.3, "accessory-gearbox": 0, "starter": 0 },
     "highlight": ["hpc", "hpc-stators"],
     "explode": { "components": ["lpc", "lpc-stators", "hpc", "hpc-stators"], "amount": 0.9 },
     "airflow": { "visible": false, "speed": 1, "split": true }

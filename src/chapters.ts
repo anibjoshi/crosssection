@@ -83,7 +83,7 @@ export function applyComponentState(engine: BuiltEngine, chapter: Chapter, local
 
   for (const [id, built] of engine.components) {
     let targetOpacity = state.opacity?.[id] ?? 1;
-    let targetEmissive = highlighted.has(id) ? 0.5 : 0;
+    let targetEmissive = highlighted.has(id) ? 0.35 : 0;
 
     if (state.spoolFocus) {
       const inN1 = N1_COMPONENTS.has(id);
@@ -95,15 +95,17 @@ export function applyComponentState(engine: BuiltEngine, chapter: Chapter, local
       }
     }
 
-    const mat = built.material;
-    mat.opacity = damp(mat.opacity, targetOpacity, dt);
-    built.group.visible = mat.opacity > 0.015;
-
     const baseEmissive = built.component.id === "combustor-liner" ? 0.35 : 0;
-    if (targetEmissive > 0 && mat.emissive.getHex() === 0x000000) {
-      mat.emissive.copy(mat.color);
+    for (const mat of built.materials) {
+      mat.opacity = damp(mat.opacity, targetOpacity, dt);
+      // Ghosted surfaces must not occlude what's behind them
+      mat.depthWrite = mat.opacity > 0.6;
+      if (targetEmissive > 0 && mat.emissive.getHex() === 0x000000) {
+        mat.emissive.copy(mat.color);
+      }
+      mat.emissiveIntensity = damp(mat.emissiveIntensity, Math.max(targetEmissive, baseEmissive), dt);
     }
-    mat.emissiveIntensity = damp(mat.emissiveIntensity, Math.max(targetEmissive, baseEmissive), dt);
+    built.group.visible = built.materials[0].opacity > 0.015;
 
     const explodeAmount = explodeSet.has(id) ? (state.explode?.amount ?? 0) * p : 0;
     for (const node of built.nodes) {

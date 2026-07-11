@@ -5,6 +5,19 @@
   "question": "What does takeoff power actually look like?",
   "narrative": "Everything snaps back into place, and the whole machine leans into its work. Fuel flow rises, the core spool accelerates first, the fan follows, and the two rivers of air become torrents. Every piece you have met is now doing its one job at maximum effort: rotors adding energy, stators trading speed for pressure, the liner holding a continuous flame, the turbines skimming off power for the fan. The result is disarmingly simple — a very large mass of air, moving rearward a little faster than before. That is all thrust has ever been.",
   "claims": ["thrust.newton", "turbofan.bypass-thrust"],
+  "deepDive": [
+    {
+      "heading": "The full accounting (cruise design point)",
+      "body": "Summed over both streams, the CST-900 delivers ≈ 68 kN at cruise — 80% from the bypass stream — burning 1.12 kg/s of fuel for a TSFC of ≈ 16.6 g/(kN·s). The efficiency chain multiplies: thermal (fuel energy → jet kinetic energy) ≈ 0.43, propulsive (jet kinetic energy → thrust work) ≈ 0.76, overall ≈ 0.33. Both nozzles sit just past their choke thresholds. Each figure below traces back through the cycle table to the declared design parameters.",
+      "claims": ["thrust.equation-full", "efficiency.propulsive", "nozzle.choked"],
+      "showPerformance": true
+    },
+    {
+      "heading": "Ratings and limits",
+      "body": "Takeoff is not a different machine, just a different point on the same cycle: higher fuel flow, higher spool speeds, T_t4 well above its cruise value. What stops the throttle is thermal: takeoff thrust is certified against turbine temperature (watched in service via EGT) and held only for minutes. The whole engine is, in the end, negotiated against one number — how hot the first turbine row is allowed to run. That is why chapter 7's blade is the pivotal part in the machine.",
+      "claims": ["cycle.t4-limit"]
+    }
+  ],
   "camera": {
     "mode": "orbit",
     "start": { "position": [6.5, 2.0, -3.8], "target": [0, 0, 2.7] },
