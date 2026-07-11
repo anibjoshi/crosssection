@@ -1,23 +1,11 @@
 {
-  "name": "crosssection",
+  "name": "crosssection-catalog",
   "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "description": "An explorable visual textbook chapter on a fictional two-spool high-bypass turbofan (CST-900).",
+  "description": "Catalog of explorable visual textbooks about great machines.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "validate": "node scripts/validate-content.mjs",
-    "cycle": "node scripts/derive-cycle.mjs --write"
-  },
-  "dependencies": {
-    "three": "^0.185.1"
-  },
-  "devDependencies": {
-    "@types/three": "^0.185.1",
-    "ajv": "^8.20.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.1.4"
+    "dev:jet": "npm --prefix machines/jet-engine run dev",
+    "dev:rocket": "npm --prefix machines/rocket run dev",
+    "validate": "npm --prefix machines/jet-engine run validate && npm --prefix machines/rocket run validate",
+    "build": "npm --prefix machines/jet-engine run build && npm --prefix machines/rocket run build"
   }
 }
