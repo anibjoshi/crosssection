@@ -1,0 +1,34 @@
+{
+  "id": "orbit",
+  "order": 8,
+  "title": "Falling forever",
+  "question": "What does it mean to arrive in orbit?",
+  "narrative": "At T+407 seconds the vacuum engine falls silent, and nothing dramatic happens — which is the point. The spacecraft is now falling toward Earth, permanently, and permanently missing: it moves sideways so fast that the planet's surface curves away beneath it exactly as quickly as gravity pulls it down. That is all an orbit is. The weightlessness aboard isn't the absence of gravity — at this altitude gravity is still 94% of full strength — it is the feeling of free fall, shared by spacecraft and payload alike, going around the world every 88 minutes. Two hundred fifty tonnes stood on the pad this morning so that four could fall like this forever.",
+  "claims": ["orbit.circular-velocity", "orbit.freefall"],
+  "deepDive": [
+    {
+      "heading": "The circle, quantified",
+      "body": "Setting gravitational acceleration equal to centripetal: μ/r² = v²/r, so v = √(μ/r). At r = 6,571 km that gives 7,788 m/s, and one lap takes T = 2π√(r³/μ) ≈ 88.4 minutes — sixteen sunrises a day. Notice the strange economics: a HIGHER orbit means SLOWER speed but costs MORE energy, because you pay in potential energy what you save in kinetic.",
+      "claims": ["orbit.circular-velocity"],
+      "showOrbit": true
+    },
+    {
+      "heading": "200 km is a lease, not a deed",
+      "body": "This altitude sits at the bottom edge of practical LEO: the whisper of atmosphere remaining exerts real drag, and without periodic reboost a spacecraft here re-enters within weeks to months. Operational missions climb to 400–550 km or use 200 km only as a parking orbit before the next burn. Orbit, like the rocket that buys it, is a continuous negotiation with physics — the mission doesn't end at SECO; it just changes equations.",
+      "claims": ["orbit.freefall", "orbit.circular-velocity"]
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [12, 36, 15], "target": [0, 33, 0] },
+    "end": { "position": [7.5, 34, 9], "target": [0, 33.5, 0] }
+  },
+  "sceneState": {
+    "opacity": {
+      "s1-engines": 0, "s1-thrust": 0, "s1-fuel-tank": 0, "s1-intertank": 0, "s1-lox-tank": 0,
+      "copvs": 0, "lox-downcomer": 0, "sep-ring": 0, "interstage": 0, "fairing": 0.08
+    },
+    "highlight": ["payload"],
+    "ground": false
+  }
+}

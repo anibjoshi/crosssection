@@ -1,0 +1,30 @@
+{
+  "id": "anatomy",
+  "order": 2,
+  "title": "Climb the stack",
+  "question": "What is a rocket, really?",
+  "narrative": "Ride up the vehicle from flame to fairing and an honest description emerges: a rocket is two flying propellant tanks with engines at one end and a parcel on top. Stage 1 is almost all tank — kerosene below, then a wall of liquid oxygen. Squeezed between them: helium bottles, plumbing, and the separation hardware. Above the interstage the same pattern repeats in miniature, and only at the very top, under the fairing, sits the point of the whole exercise — four tonnes of spacecraft.",
+  "claims": ["mass.fraction", "prop.kerolox", "tanks.pressurization"],
+  "deepDive": [
+    {
+      "heading": "Ninety percent propellant",
+      "body": "Stage 1 masses 216 t of which 200 t is propellant — a propellant mass fraction of 0.926. The structure achieving this is aluminum-lithium tank wall a few millimeters thick, stiffened by internal pressure and machined integral ribs; the tank IS the fuselage. Stage 2 manages 0.886 — small stages pay proportionally more for engines and avionics that don't shrink with the tank.",
+      "claims": ["mass.fraction"],
+      "showStages": true
+    },
+    {
+      "heading": "Why kerosene, and why the oxygen rides on top",
+      "body": "RP-1/LOX gives up ~100 s of Isp against hydrogen but its density is a gift: compact tanks, less structure, more thrust per unit engine mass — exactly the trade a first stage wants. The denser LOX (~145 t of it) sits above the fuel, near the vehicle's center of mass, taming the pendulum dynamics the guidance system must fight; it reaches the engines through a downcomer that runs straight through the middle of the kerosene tank. As the pumps drain both tanks at over a tonne per second, helium from the composite bottles keeps the emptying volumes pressurized — a tank allowed to go slack would buckle like a stepped-on can.",
+      "claims": ["prop.kerolox", "tanks.pressurization"]
+    }
+  ],
+  "camera": {
+    "mode": "travel",
+    "start": { "position": [6.5, 0.5, 5.5], "target": [0, 2, 0] },
+    "travel": { "zFrom": 0.5, "zTo": 39.5, "offset": [6.5, 5.5] }
+  },
+  "sceneState": {
+    "opacity": { "fairing": 0.12, "s1-fuel-tank": 0.4, "interstage": 0.3 },
+    "ground": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "the-problem",
+  "order": 1,
+  "title": "The tyranny of orbit",
+  "question": "Why is getting to orbit so hard?",
+  "narrative": "This 40-meter tower exists to solve a problem most people misstate. Space is not far away — you could drive 200 km in two hours. The hard part is that staying in space means moving at 7.8 kilometers per second, sideways: twenty times faster than a rifle bullet, fast enough to cross the continental United States in ten minutes. Height is cheap. Speed is expensive. Nearly everything you are looking at — 98% of this machine's mass — will be spent buying speed.",
+  "claims": ["orbit.sideways", "rocket.momentum"],
+  "deepDive": [
+    {
+      "heading": "What orbit actually costs",
+      "body": "The mission's currency is Δv — total velocity change. Circular orbit at 200 km requires 7.79 km/s of horizontal velocity, but the rocket must also pay taxes along the way: gravity loss (thrust spent hovering rather than accelerating while climbing), drag loss through the lower atmosphere, and steering loss. Launching due east from 28.5° latitude refunds ~0.4 km/s of Earth's rotation. Every number below is computed from the declared design (rocket-design.json → flight.json).",
+      "claims": ["deltav.budget", "orbit.circular-velocity"],
+      "showBudget": true
+    },
+    {
+      "heading": "The vehicle in one table",
+      "body": "For every kilogram of spacecraft delivered, the CSR-2 burns about 57 kg of propellant and expends 5 kg of structure. A payload fraction under 2% sounds absurd for a transport vehicle — an airliner delivers ~25% of its takeoff mass as payload — but it is the rocket equation's non-negotiable price for 9+ km/s. Liftoff thrust-to-weight of 1.33 means the vehicle initially accelerates at just a third of a g: great towers do not leap.",
+      "claims": ["rocket.tsiolkovsky"],
+      "showVehicle": true
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [46, 14, 42], "target": [0, 18, 0] },
+    "end": { "position": [38, 24, 34], "target": [0, 19, 0] }
+  },
+  "sceneState": {
+    "ground": true
+  }
+}

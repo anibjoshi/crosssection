@@ -1,0 +1,198 @@
+{
+  "engine": {
+    "id": "csr-2",
+    "name": "CSR-2",
+    "description": "A fictional, technically credible two-stage RP-1/LOX launch vehicle. The z axis runs along the vehicle from the engine plane (z=0) to the fairing tip (z≈40); the app renders it standing on the pad.",
+    "axis": "z",
+    "flowDirection": "-z",
+    "units": "meters",
+    "overallLength": 40.0,
+    "fanRadius": 1.8
+  },
+  "stations": [
+    { "id": "engines", "z": 0.9, "label": "Stage-1 engine cluster", "hud": "7 × CS-470 gas-generator kerolox engines" },
+    { "id": "s1-fuel", "z": 6.0, "label": "Stage-1 RP-1 tank", "hud": "≈55 t of refined kerosene" },
+    { "id": "intertank", "z": 10.2, "label": "Intertank", "hud": "tank domes, helium COPVs, avionics" },
+    { "id": "s1-lox", "z": 17.0, "label": "Stage-1 LOX tank", "hud": "≈145 t of liquid oxygen at −183 °C" },
+    { "id": "interstage", "z": 25.3, "label": "Interstage", "hud": "the stage-2 vacuum bell hides inside" },
+    { "id": "s2-tanks", "z": 30.0, "label": "Stage-2 tanks", "hud": "28 t of propellant for the orbital burn" },
+    { "id": "avionics", "z": 32.8, "label": "Avionics ring", "hud": "guidance, navigation, flight computers" },
+    { "id": "payload", "z": 35.2, "label": "Payload", "hud": "4 t to low Earth orbit" },
+    { "id": "fairing-tip", "z": 38.8, "label": "Fairing", "hud": "aerodynamic shell, jettisoned in near-vacuum" }
+  ],
+  "components": [
+    {
+      "id": "s1-engines",
+      "name": "Stage-1 engine cluster",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Seven gas-generator kerolox engines: one fixed center engine ringed by six with gimbal authority for steering.",
+      "stations": ["engines"],
+      "nodes": [{ "pattern": "s1_engine_{i}", "count": 7 }],
+      "placeholder": { "type": "engineCluster", "zExit": 0.15, "zTop": 1.7, "rExit": 0.62, "rThroat": 0.2, "count": 7, "ringRadius": 1.18, "color": "#3a3d42" }
+    },
+    {
+      "id": "s1-thrust",
+      "name": "Thrust structure & aft skirt",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Octaweb-style structure that spreads seven engines' thrust into the tank walls; the aft skirt closes it aerodynamically.",
+      "stations": [],
+      "nodes": [{ "pattern": "s1_thrust_structure", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 1.7, "zEnd": 2.8, "rStart": 1.8, "rEnd": 1.8, "color": "#5a5f66", "roughness": 0.5 }
+    },
+    {
+      "id": "s1-fuel-tank",
+      "name": "Stage-1 RP-1 tank",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Lower tank: refined kerosene. Integrally stiffened aluminum-lithium walls that double as the vehicle's skin.",
+      "stations": ["s1-fuel"],
+      "nodes": [{ "pattern": "s1_fuel_tank", "count": 1 }],
+      "placeholder": { "type": "tank", "zStart": 2.8, "zEnd": 9.6, "radius": 1.8, "style": "paint", "color": "#e9ecef" }
+    },
+    {
+      "id": "s1-intertank",
+      "name": "Intertank",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Unpressurized bay between the tank domes; houses helium bottles and stage avionics.",
+      "stations": ["intertank"],
+      "nodes": [{ "pattern": "s1_intertank", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 9.6, "zEnd": 10.9, "rStart": 1.8, "rEnd": 1.8, "color": "#2e3238", "roughness": 0.55 }
+    },
+    {
+      "id": "s1-lox-tank",
+      "name": "Stage-1 LOX tank",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Upper and much larger tank: liquid oxygen at −183 °C. Mounted above the fuel so the heavy oxidizer sits near the vehicle's center of mass early in flight.",
+      "stations": ["s1-lox"],
+      "nodes": [{ "pattern": "s1_lox_tank", "count": 1 }],
+      "placeholder": { "type": "tank", "zStart": 10.9, "zEnd": 23.6, "radius": 1.8, "style": "paint", "color": "#e9ecef" }
+    },
+    {
+      "id": "lox-downcomer",
+      "name": "LOX downcomer",
+      "spool": "static",
+      "section": "stage1",
+      "description": "The oxygen's route to the engines: a feed line running straight through the middle of the fuel tank below it.",
+      "stations": [],
+      "nodes": [{ "pattern": "lox_downcomer", "count": 1 }],
+      "placeholder": { "type": "pipe", "zStart": 2.2, "zEnd": 10.9, "radius": 0.22, "color": "#aeb6bf" }
+    },
+    {
+      "id": "copvs",
+      "name": "Helium COPVs",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Composite-overwrapped pressure vessels of helium that keep the emptying tanks pressurized so they hold their stiffness and feed the pumps.",
+      "stations": ["intertank"],
+      "nodes": [{ "pattern": "copv_{i}", "count": 4 }],
+      "placeholder": { "type": "sphereSet", "z": 10.25, "ringRadius": 1.35, "count": 4, "radius": 0.38, "color": "#3d434b" }
+    },
+    {
+      "id": "sep-ring",
+      "name": "Separation system",
+      "spool": "static",
+      "section": "stage1",
+      "description": "Circumferential separation plane: pneumatic pushers and a frangible joint let stage 1 fall away cleanly.",
+      "stations": [],
+      "nodes": [{ "pattern": "sep_ring", "count": 1 }],
+      "placeholder": { "type": "ring", "z": 23.75, "radius": 1.8, "tube": 0.09, "color": "#c8a24a" }
+    },
+    {
+      "id": "interstage",
+      "name": "Interstage",
+      "spool": "static",
+      "section": "stage2",
+      "description": "Composite cylinder joining the stages; it exists mostly as a garage for the stage-2 vacuum nozzle.",
+      "stations": ["interstage"],
+      "nodes": [{ "pattern": "interstage", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 23.6, "zEnd": 27.2, "rStart": 1.8, "rEnd": 1.8, "style": "carbon", "color": "#22262b", "roughness": 0.5 }
+    },
+    {
+      "id": "s2-engine",
+      "name": "Stage-2 vacuum engine",
+      "spool": "static",
+      "section": "stage2",
+      "description": "One kerolox engine optimized for vacuum: same core machinery as its sea-level siblings, but with an enormous nozzle extension that would tear itself apart at sea level.",
+      "stations": ["interstage"],
+      "nodes": [
+        { "pattern": "s2_engine_bell", "count": 1 },
+        { "pattern": "s2_engine_powerhead", "count": 1 }
+      ],
+      "placeholder": { "type": "engineBell", "zExit": 24.1, "zTop": 26.8, "rExit": 1.28, "rThroat": 0.18, "powerheadTop": 27.5, "color": "#3a3d42" }
+    },
+    {
+      "id": "s2-fuel-tank",
+      "name": "Stage-2 RP-1 tank",
+      "spool": "static",
+      "section": "stage2",
+      "description": "Small kerosene tank for the orbital-insertion burn.",
+      "stations": ["s2-tanks"],
+      "nodes": [{ "pattern": "s2_fuel_tank", "count": 1 }],
+      "placeholder": { "type": "tank", "zStart": 27.5, "zEnd": 29.5, "radius": 1.8, "style": "paint", "color": "#e9ecef" }
+    },
+    {
+      "id": "s2-lox-tank",
+      "name": "Stage-2 LOX tank",
+      "spool": "static",
+      "section": "stage2",
+      "description": "Stage 2's oxygen, above the fuel, sharing a common dome to save structure.",
+      "stations": ["s2-tanks"],
+      "nodes": [{ "pattern": "s2_lox_tank", "count": 1 }],
+      "placeholder": { "type": "tank", "zStart": 29.5, "zEnd": 32.4, "radius": 1.8, "style": "paint", "color": "#e9ecef" }
+    },
+    {
+      "id": "rcs",
+      "name": "Reaction-control thrusters",
+      "spool": "static",
+      "section": "stage2",
+      "description": "Cold-gas thruster pods: in vacuum there is no air for fins to push on, so attitude comes from these and from gimbaling the main engine.",
+      "stations": ["avionics"],
+      "nodes": [{ "pattern": "rcs_pod_{i}", "count": 4 }],
+      "placeholder": { "type": "radialArray", "z": 32.6, "radius": 1.82, "count": 4, "size": [0.28, 0.2, 0.35], "color": "#6f7680" }
+    },
+    {
+      "id": "s2-avionics",
+      "name": "Avionics ring",
+      "spool": "static",
+      "section": "stage2",
+      "description": "Flight computers, inertial navigation, radios, and batteries — the vehicle's brain rides just below the payload.",
+      "stations": ["avionics"],
+      "nodes": [{ "pattern": "s2_avionics_ring", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 32.4, "zEnd": 33.3, "rStart": 1.8, "rEnd": 1.75, "color": "#2e3238", "roughness": 0.5 }
+    },
+    {
+      "id": "payload-adapter",
+      "name": "Payload adapter",
+      "spool": "static",
+      "section": "payload",
+      "description": "Conical fitting that carries the spacecraft and releases it with a clamp-band at orbit insertion.",
+      "stations": [],
+      "nodes": [{ "pattern": "payload_adapter", "count": 1 }],
+      "placeholder": { "type": "cone", "zStart": 33.3, "zEnd": 34.4, "rStart": 1.6, "rEnd": 0.8, "color": "#8d949e" }
+    },
+    {
+      "id": "payload",
+      "name": "Payload",
+      "spool": "static",
+      "section": "payload",
+      "description": "A 4-tonne spacecraft — the entire point of the other 247 tonnes.",
+      "stations": ["payload"],
+      "nodes": [{ "pattern": "payload", "count": 1 }],
+      "placeholder": { "type": "tank", "zStart": 34.4, "zEnd": 36.6, "radius": 0.95, "style": "gold", "color": "#c9a227" }
+    },
+    {
+      "id": "fairing",
+      "name": "Payload fairing",
+      "spool": "static",
+      "section": "payload",
+      "description": "Two composite half-shells protecting the payload from airflow and heating; jettisoned as soon as the air is too thin to matter.",
+      "stations": ["fairing-tip"],
+      "nodes": [{ "pattern": "fairing_half_{i}", "count": 2 }],
+      "placeholder": { "type": "fairingHalves", "zStart": 33.3, "zCylEnd": 36.8, "zTip": 40.0, "radius": 1.85, "style": "paint", "color": "#e9ecef" }
+    }
+  ]
+}

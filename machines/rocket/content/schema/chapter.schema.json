@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crosssection/rocket/chapter",
+  "title": "Chapter (rocket)",
+  "type": "object",
+  "required": ["id", "order", "title", "question", "narrative", "claims", "camera", "sceneState"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "order": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "question": { "type": "string" },
+    "narrative": { "type": "string", "minLength": 50 },
+    "claims": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "deepDive": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["heading", "body"],
+        "additionalProperties": false,
+        "properties": {
+          "heading": { "type": "string" },
+          "body": { "type": "string", "minLength": 50 },
+          "claims": { "type": "array", "items": { "type": "string" } },
+          "showVehicle": { "type": "boolean" },
+          "showStages": { "type": "boolean" },
+          "showBudget": { "type": "boolean" },
+          "showOrbit": { "type": "boolean" },
+          "showComparison": { "type": "boolean" },
+          "showEvents": { "type": "boolean" }
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": ["mode", "start"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["orbit", "travel"] },
+        "start": { "$ref": "#/$defs/pose" },
+        "end": { "$ref": "#/$defs/pose" },
+        "travel": {
+          "type": "object",
+          "description": "Camera climbs the standing vehicle from height zFrom to zTo (graph z = world height).",
+          "required": ["zFrom", "zTo", "offset"],
+          "properties": {
+            "zFrom": { "type": "number" },
+            "zTo": { "type": "number" },
+            "offset": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        }
+      }
+    },
+    "sceneState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opacity": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "highlight": { "type": "array", "items": { "type": "string" } },
+        "explode": {
+          "type": "object",
+          "required": ["components", "amount"],
+          "properties": {
+            "components": { "type": "array", "items": { "type": "string" } },
+            "amount": { "type": "number" }
+          }
+        },
+        "offset": {
+          "type": "object",
+          "description": "Rigid translation of listed components along the vehicle axis, scaled by local scroll progress (staging animation).",
+          "required": ["components", "dz"],
+          "properties": {
+            "components": { "type": "array", "items": { "type": "string" } },
+            "dz": { "type": "number" }
+          }
+        },
+        "plume": {
+          "type": "object",
+          "properties": {
+            "stage1": { "type": "boolean" },
+            "stage2": { "type": "boolean" },
+            "ramp": { "type": "boolean" }
+          }
+        },
+        "ground": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "pose": {
+      "type": "object",
+      "required": ["position", "target"],
+      "properties": {
+        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+      }
+    }
+  }
+}

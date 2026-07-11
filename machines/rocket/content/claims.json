@@ -1,0 +1,372 @@
+[
+  {
+    "id": "orbit.sideways",
+    "claim": "Orbit is primarily speed, not height: a low-Earth-orbit spacecraft must be moving about 7.8 km/s horizontally. A rocket that only went up would simply fall back down — most of the propellant is spent going sideways.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Booster Staging",
+        "section": "Booster Staging (achieving orbital velocity)",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/stage/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Fundamentals of Astrodynamics",
+        "authors": "R. R. Bate, D. D. Mueller, J. E. White",
+        "publisher": "Dover Publications (1971)",
+        "section": "Two-body orbital mechanics"
+      }
+    ],
+    "sceneNodes": ["payload", "s2_lox_tank", "s1_lox_tank"]
+  },
+  {
+    "id": "orbit.circular-velocity",
+    "claim": "For a circular orbit, gravity supplies exactly the centripetal acceleration: v = √(μ/r). At 200 km altitude that is about 7.79 km/s, with an orbital period near 88 minutes.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Fundamentals of Astrodynamics",
+        "authors": "R. R. Bate, D. D. Mueller, J. E. White",
+        "publisher": "Dover Publications (1971)",
+        "section": "The circular orbit"
+      }
+    ],
+    "sceneNodes": ["payload"]
+  },
+  {
+    "id": "orbit.freefall",
+    "claim": "Objects in orbit are not beyond gravity — at 200 km, gravity is still ~94% of its surface strength. Orbit is continuous free fall: the spacecraft falls toward Earth exactly as fast as its sideways motion carries the ground away beneath it.",
+    "level": "qualitative",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Fundamentals of Astrodynamics",
+        "authors": "R. R. Bate, D. D. Mueller, J. E. White",
+        "publisher": "Dover Publications (1971)",
+        "section": "Kepler orbits; Newton's cannonball argument"
+      }
+    ],
+    "sceneNodes": ["payload", "s2_avionics_ring"]
+  },
+  {
+    "id": "rocket.momentum",
+    "claim": "A rocket pushes on its own exhaust, not on the air: thrust is the reaction to throwing mass backward at high speed. That is why it works better in vacuum than in atmosphere.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Rocket Thrust Equation",
+        "section": "Rocket Thrust Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust-equation/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["s1_engine_*"]
+  },
+  {
+    "id": "rocket.thrust-equation",
+    "claim": "Rocket thrust is F = ṁVₑ + (pₑ − p₀)Aₑ: momentum flux of the exhaust plus a pressure term at the nozzle exit. As ambient pressure p₀ drops with altitude, the same engine produces more thrust — sea-level and vacuum ratings differ by several percent.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Rocket Thrust Equation",
+        "section": "Rocket Thrust Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust-equation/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Thrust and nozzle theory"
+      }
+    ],
+    "sceneNodes": ["s1_engine_*", "s2_engine_bell"]
+  },
+  {
+    "id": "rocket.tsiolkovsky",
+    "claim": "The ideal rocket equation, Δv = V_eq·ln(m₀/m_f), follows from momentum conservation as the vehicle continuously sheds mass. Achievable velocity change depends on only two things: exhaust velocity and the ratio of full to empty mass.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Ideal Rocket Equation",
+        "section": "Ideal Rocket Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Flight performance: the rocket equation"
+      }
+    ],
+    "sceneNodes": ["s1_fuel_tank", "s1_lox_tank", "s2_fuel_tank", "s2_lox_tank"]
+  },
+  {
+    "id": "rocket.isp",
+    "claim": "Specific impulse is thrust per unit weight-flow of propellant, Isp = F/(ṁ·g₀), equivalent to exhaust velocity via V_eq = Isp·g₀. It is the single best figure of merit for how far each kilogram of propellant goes.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Specific Impulse",
+        "section": "Specific Impulse",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-impulse/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Definitions and fundamentals: specific impulse"
+      }
+    ],
+    "sceneNodes": ["s1_engine_*", "s2_engine_bell"]
+  },
+  {
+    "id": "rocket.exponential",
+    "claim": "Because Δv scales with the logarithm of the mass ratio, required propellant grows exponentially with mission Δv: each additional km/s multiplies, rather than adds to, the propellant bill. This is the tyranny of the rocket equation.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Ideal Rocket Equation",
+        "section": "Ideal Rocket Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Flight performance"
+      }
+    ],
+    "sceneNodes": ["s1_fuel_tank", "s1_lox_tank"]
+  },
+  {
+    "id": "staging.discard",
+    "claim": "As propellant burns off, an ever-larger fraction of the remaining vehicle is empty tankage and structure. Staging discards that dead mass mid-flight so the remaining propellant accelerates a much lighter vehicle.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Booster Staging",
+        "section": "Booster Staging",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/stage/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["sep_ring", "interstage", "s1_lox_tank"]
+  },
+  {
+    "id": "staging.math",
+    "claim": "Stage Δv's add: Δv_total = Σ V_eq,i·ln(m₀,i/m_f,i). Splitting the same hardware into two stages raises the total achievable Δv dramatically, because the second stage's mass ratio no longer carries the first stage's empty tanks.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Booster Staging",
+        "section": "Booster Staging",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/stage/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Flight performance: multistage vehicles"
+      }
+    ],
+    "sceneNodes": ["sep_ring", "s2_engine_bell", "s1_thrust_structure"]
+  },
+  {
+    "id": "deltav.budget",
+    "claim": "Reaching LEO costs roughly 9–9.5 km/s of Δv: ~7.8 km/s of orbital velocity plus gravity, drag, and steering losses accumulated during ascent — partially offset by the free ~0.4 km/s an eastward launch inherits from Earth's rotation.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Flight performance: velocity requirements and losses"
+      },
+      {
+        "type": "book",
+        "title": "Fundamentals of Astrodynamics",
+        "authors": "R. R. Bate, D. D. Mueller, J. E. White",
+        "publisher": "Dover Publications (1971)",
+        "section": "Launch and ascent"
+      }
+    ],
+    "sceneNodes": ["s1_lox_tank", "s2_lox_tank", "payload"]
+  },
+  {
+    "id": "mass.fraction",
+    "claim": "A good launch-vehicle stage is around 90% propellant by mass: tanks, engines, and structure are held to a few percent of what they contain. The walls are proportionally thinner than a beverage can's, made workable by internal pressure and careful load paths.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Vehicle mass fractions and structural design"
+      }
+    ],
+    "sceneNodes": ["s1_fuel_tank", "s1_lox_tank", "s1_intertank"]
+  },
+  {
+    "id": "nozzle.cd",
+    "claim": "A converging–diverging nozzle chokes the flow to Mach 1 at its throat, then the diverging bell expands it supersonically: the area ratio from throat to exit sets the exit Mach number and pressure, converting thermal energy into directed velocity.",
+    "level": "advanced",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Nozzle Design",
+        "section": "Nozzle Design",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/nozzle-design/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Nozzle theory and thermodynamic relations"
+      }
+    ],
+    "sceneNodes": ["s1_engine_*", "s2_engine_bell"]
+  },
+  {
+    "id": "nozzle.altitude",
+    "claim": "The ideal bell matches exit pressure to ambient pressure, so there is no single best nozzle: sea-level engines use short bells, vacuum engines use enormous ones. Run a big vacuum bell at sea level and the over-expanded flow separates from the wall — violently.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Nozzle theory: under- and over-expansion, flow separation"
+      },
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Rockets: Nozzle Design",
+        "section": "Nozzle Design",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/nozzle-design/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["s2_engine_bell", "s1_engine_*"]
+  },
+  {
+    "id": "engine.gas-generator",
+    "claim": "In a gas-generator cycle, a small fraction of propellant burns in a separate mini-combustor whose exhaust spins the turbopumps and is then dumped overboard. It costs a little Isp compared with closed cycles, but keeps the engine simple and robust.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Turbopumps and engine cycles"
+      }
+    ],
+    "sceneNodes": ["s1_engine_*"]
+  },
+  {
+    "id": "prop.kerolox",
+    "claim": "RP-1 (refined kerosene) with liquid oxygen trades some specific impulse against hydrogen for density: compact, lighter tanks, easier handling, and high thrust — a combination that has powered first stages since the dawn of spaceflight.",
+    "level": "intermediate",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Liquid propellants: hydrocarbon fuels and oxygen"
+      }
+    ],
+    "sceneNodes": ["s1_fuel_tank", "s1_lox_tank", "lox_downcomer"]
+  },
+  {
+    "id": "trajectory.gravity-turn",
+    "claim": "Rockets rise vertically only long enough to clear the thickest air, then pitch slightly and fly a gravity turn: gravity itself curves the trajectory toward horizontal, so the vehicle stays nearly aligned with its velocity vector and structural side-loads stay small.",
+    "level": "advanced",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Flight performance: ascent trajectories and gravity turns"
+      },
+      {
+        "type": "book",
+        "title": "Fundamentals of Astrodynamics",
+        "authors": "R. R. Bate, D. D. Mueller, J. E. White",
+        "publisher": "Dover Publications (1971)",
+        "section": "Launch and ascent"
+      }
+    ],
+    "sceneNodes": ["s1_engine_*", "s2_avionics_ring"]
+  },
+  {
+    "id": "trajectory.maxq",
+    "claim": "Dynamic pressure q = ½ρv² first grows with speed, then shrinks as the air thins: its peak — max-Q, around a minute into flight — is the worst aerodynamic moment of the mission, and the fairing and structure are sized for it. Engines often throttle down to soften it.",
+    "level": "intermediate",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Flight performance: aerodynamic loads during ascent"
+      }
+    ],
+    "sceneNodes": ["fairing_half_*", "s1_intertank"]
+  },
+  {
+    "id": "rcs.attitude",
+    "claim": "Above the atmosphere there is nothing for fins to push against: attitude control comes from gimbaling the main engines and from small reaction-control thrusters that nudge the vehicle around its center of mass.",
+    "level": "introductory",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Attitude control and reaction control systems"
+      }
+    ],
+    "sceneNodes": ["rcs_pod_*", "s2_engine_bell"]
+  },
+  {
+    "id": "tanks.pressurization",
+    "claim": "As the pumps drain the tanks, helium from high-pressure composite bottles replaces the emptied volume: keeping the tanks pressurized preserves their structural stiffness and stops the pumps from cavitating on starved propellant.",
+    "level": "intermediate",
+    "sources": [
+      {
+        "type": "book",
+        "title": "Rocket Propulsion Elements",
+        "authors": "G. P. Sutton, O. Biblarz",
+        "publisher": "Wiley, 9th ed. (2016)",
+        "section": "Propellant feed and tank pressurization systems"
+      }
+    ],
+    "sceneNodes": ["copv_*", "s1_lox_tank", "lox_downcomer"]
+  }
+]

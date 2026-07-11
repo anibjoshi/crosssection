@@ -1,0 +1,31 @@
+{
+  "id": "rocket-equation",
+  "order": 3,
+  "title": "The equation that rules everything",
+  "question": "Why does the rocket need to be 98% not-payload?",
+  "narrative": "One line of nineteenth-century math explains this vehicle's every proportion. A rocket accelerates by throwing mass overboard, so early propellant is spent accelerating later propellant — the faster you want to go, the more fuel you need to carry your fuel. Tsiolkovsky's equation makes it exact: velocity gained equals exhaust velocity times the logarithm of full-to-empty mass ratio. The logarithm is the villain of spaceflight. It means speed must be purchased at exponentially increasing prices — and it is why this rocket is a skyscraper carrying a delivery van.",
+  "claims": ["rocket.tsiolkovsky", "rocket.exponential", "rocket.isp"],
+  "deepDive": [
+    {
+      "heading": "Where the equation comes from",
+      "body": "Conservation of momentum on a shrinking body: in each instant the vehicle (mass m) ejects dm of exhaust at velocity V_eq relative to itself, so m·dv = −V_eq·dm. Integrating from full (m₀) to empty (m_f): Δv = V_eq·ln(m₀/m_f). Only two levers exist. Chemistry sets V_eq — kerolox delivers ~3.4 km/s from a vacuum bell (Isp 348 s, via V_eq = Isp·g₀). Structure sets the mass ratio — and tanks at 90% propellant are already near the material limit. When both levers are maxed and the answer still isn't 9 km/s, you need a third trick: staging.",
+      "claims": ["rocket.tsiolkovsky", "rocket.isp"],
+      "showStages": true
+    },
+    {
+      "heading": "The exponential bill",
+      "body": "Invert the equation: m₀/m_f = e^(Δv/V_eq). Each additional 3.4 km/s of mission Δv (one exhaust-velocity's worth) multiplies the required mass ratio by e ≈ 2.72. That is why a 200 km orbit needs a 250-tonne vehicle, and why every kilogram shaved off a tank or an engine is celebrated: dry mass is carried through the entire logarithm, all the way to orbit.",
+      "claims": ["rocket.exponential"]
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [16, 12, 20], "target": [0, 14, 0] },
+    "end": { "position": [12, 24, 16], "target": [0, 21, 0] }
+  },
+  "sceneState": {
+    "opacity": { "fairing": 0.25 },
+    "highlight": ["s1-fuel-tank", "s1-lox-tank", "s2-fuel-tank", "s2-lox-tank"],
+    "ground": true
+  }
+}

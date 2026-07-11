@@ -1,0 +1,23 @@
+{
+  "name": "crosssection-rocket",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Explorable visual textbook: the CSR-2, a fictional two-stage kerolox rocket to low Earth orbit.",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4174",
+    "validate": "node scripts/validate-content.mjs",
+    "flight": "node scripts/derive-flight.mjs --write"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.1",
+    "ajv": "^8.20.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.4"
+  }
+}

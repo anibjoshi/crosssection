@@ -1,0 +1,31 @@
+{
+  "id": "vacuum-bell",
+  "order": 6,
+  "title": "The bell built for nothing",
+  "question": "Why is the second stage's nozzle so enormous?",
+  "narrative": "Hidden inside the interstage rides a nozzle more than twice the diameter of its seven downstairs siblings — same combustion chamber, same pumps, absurdly bigger bell. The difference is the destination. A nozzle's job is to expand hot, high-pressure gas until its heat becomes speed, and how far you can usefully expand depends on the pressure outside. At sea level, the atmosphere pushes back. Up here there is nothing to push back — so the bell keeps expanding the flow, further and further, harvesting velocity that a sea-level engine must leave on the table. This nozzle is shaped by vacuum as surely as a fish is shaped by water.",
+  "claims": ["nozzle.cd", "nozzle.altitude"],
+  "deepDive": [
+    {
+      "heading": "Choked throat, supersonic bell",
+      "body": "Every rocket nozzle is a converging–diverging duct. The converging section accelerates the chamber gas to exactly Mach 1 at the throat — choked, so the throat area and chamber conditions alone fix the mass flow. The diverging bell then does the counterintuitive supersonic thing: more area means more speed, with pressure and temperature cashing themselves out into velocity along the expansion. The exit-to-throat area ratio sets the exit Mach number and pressure; this vacuum bell's ratio (≈50:1, versus ≈10:1 downstairs) is why the same powerhead earns Isp 348 s here against 283 s at sea level.",
+      "claims": ["nozzle.cd"],
+      "showStages": true
+    },
+    {
+      "heading": "Why you can't cheat with one big bell everywhere",
+      "body": "Ideal expansion matches exit pressure to ambient. Fire this bell at sea level and its exit pressure would sit far below atmospheric: the outside air would squeeze into the nozzle, the flow would separate from the wall asymmetrically, and the resulting side-loads would wreck the engine — which is why the big bell spends the first three minutes of flight hiding inside the interstage, and why the vehicle carries two engine variants instead of one. Nozzles are bets about ambient pressure, and the atmosphere only lets you place one.",
+      "claims": ["nozzle.altitude", "rocket.thrust-equation"]
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [7, 27.5, 9], "target": [0, 25.8, 0] },
+    "end": { "position": [4.5, 24.5, 5.5], "target": [0, 25.5, 0] }
+  },
+  "sceneState": {
+    "opacity": { "interstage": 0.12, "s1-lox-tank": 0.5, "fairing": 0.6 },
+    "highlight": ["s2-engine"],
+    "ground": false
+  }
+}

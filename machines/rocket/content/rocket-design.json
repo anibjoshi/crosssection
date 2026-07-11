@@ -1,0 +1,56 @@
+{
+  "$comment": "CSR-2 declared design parameters. Everything quantitative in the app derives from these via scripts/derive-flight.mjs (npm run flight). Rationale: docs/csr-2-design.md",
+  "vehicle": {
+    "id": "csr-2",
+    "name": "CSR-2",
+    "description": "A fictional, technically credible two-stage RP-1/LOX launch vehicle sized to deliver a ~4 t payload to 200 km low Earth orbit. Proportions and performance are plausible for a modern medium-small launcher; nothing is copied from any real vehicle.",
+    "diameter_m": 3.6,
+    "height_m": 40.0
+  },
+  "payloadMass_kg": 4000,
+  "targetOrbit": {
+    "altitude_km": 200,
+    "launchLatitude_deg": 28.5,
+    "direction": "east"
+  },
+  "lossBudget_m_s": {
+    "gravity": 1300,
+    "drag": 120,
+    "steering": 50
+  },
+  "stage1": {
+    "dryMass_kg": 16000,
+    "propellantMass_kg": 200000,
+    "propellants": "RP-1 / LOX",
+    "mixtureRatioOF": 2.34,
+    "engine": {
+      "name": "CS-470",
+      "count": 7,
+      "cycle": "gas generator",
+      "thrustSeaLevel_kN": 470,
+      "thrustVacuum_kN": 515,
+      "ispSeaLevel_s": 283,
+      "ispVacuum_s": 311
+    }
+  },
+  "stage2": {
+    "dryMass_kg": 3600,
+    "$dryMassNote": "includes the payload fairing; early jettison during the stage-2 burn is conservatively neglected",
+    "propellantMass_kg": 28000,
+    "propellants": "RP-1 / LOX",
+    "mixtureRatioOF": 2.34,
+    "engine": {
+      "name": "CS-470V",
+      "count": 1,
+      "cycle": "gas generator, high-expansion vacuum bell",
+      "thrustVacuum_kN": 420,
+      "ispVacuum_s": 348
+    }
+  },
+  "constants": {
+    "g0_m_s2": 9.80665,
+    "mu_m3_s2": 398600441800000,
+    "earthRadius_m": 6371000,
+    "equatorialRotation_m_s": 465.1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "staging",
+  "order": 5,
+  "title": "Letting go",
+  "question": "Why throw away most of the rocket mid-flight?",
+  "narrative": "One hundred sixty-nine seconds in, the first stage has done its work and become the enemy. Its tanks are empty; its sixteen tonnes of structure are now pure dead weight that every remaining gram of propellant would have to keep accelerating. So the vehicle does the coldly rational thing: pneumatic pushers fire, the frangible joint releases, and 90% of what left the pad falls away into the Atlantic. A breath later, the vacuum engine lights and a rocket one-seventh the original mass — carrying the same payload — resumes the climb. Staging is not engineering pragmatism. It is the only known answer to the rocket equation's logarithm.",
+  "claims": ["staging.discard", "staging.math"],
+  "deepDive": [
+    {
+      "heading": "The brutal arithmetic",
+      "body": "Run the counterfactual with this exact hardware: pour all 228 t of propellant into one stage carrying all 19.6 t of structure, and grant it vacuum Isp for the entire burn — a physically generous assumption. The single stage manages 7.2 km/s, more than 1.6 km/s short of orbit: its own empty tankage smothers the mass ratio. Split as flown, the stages' Δv contributions add to 9.9 km/s. Same tanks, same engines, same propellant — the only difference is permission to let go.",
+      "claims": ["staging.math"],
+      "showComparison": true
+    },
+    {
+      "heading": "Each stage runs its own equation",
+      "body": "Δv_total = Σ V_eq,i · ln(m₀,i / m_f,i). Stage 1 hauls the entire 251.6 t stack and still achieves a 4.88 mass ratio because its denominator eventually sheds 200 t of propellant. Stage 2 starts the sum afresh at 35.6 t — the first stage's carcass no longer appears anywhere in its mass ratio, which is the entire trick. Two moderate logarithms, summed, beat one heroic logarithm every time.",
+      "claims": ["staging.math", "staging.discard"],
+      "showStages": true
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [36, 18, 30], "target": [0, 15, 0] },
+    "end": { "position": [30, 26, 34], "target": [0, 21, 0] }
+  },
+  "sceneState": {
+    "offset": {
+      "components": ["s1-engines", "s1-thrust", "s1-fuel-tank", "s1-intertank", "s1-lox-tank", "copvs", "lox-downcomer", "sep-ring", "interstage"],
+      "dz": -17
+    },
+    "plume": { "stage2": true },
+    "ground": false
+  }
+}

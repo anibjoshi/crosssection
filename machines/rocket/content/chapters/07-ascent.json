@@ -1,0 +1,36 @@
+{
+  "id": "ascent",
+  "order": 7,
+  "title": "The long lean sideways",
+  "question": "If orbit is sideways, why do rockets launch straight up?",
+  "narrative": "Watch any launch and the trajectory seems wrong for a mission whose goal is horizontal speed. But the first kilometers of atmosphere are thick enough to matter, and the fastest way through them is straight up. Seconds after clearing the pad the vehicle begins a pitch so gentle passengers wouldn't notice, and from then on it barely steers at all: gravity itself bends the flight path over in a long, patient curve — the gravity turn — until, by the time the air is gone, the rocket is flying almost parallel to the ground it left. Up is a detour. Sideways was always the destination.",
+  "claims": ["trajectory.gravity-turn", "trajectory.maxq", "rcs.attitude"],
+  "deepDive": [
+    {
+      "heading": "The loss ledger",
+      "body": "Ascent trajectory design is loss arbitrage. Climb too slowly and gravity loss balloons — every second spent with thrust pointed against gravity donates 9.8 m/s to nothing. Climb too fast too low and drag loss and structural loads spike instead. The declared budget charges 1,300 m/s to gravity, 120 to drag, and 50 to steering; the gravity turn exists to make those numbers small simultaneously, by keeping thrust aligned with velocity while the trajectory curves itself.",
+      "claims": ["trajectory.gravity-turn", "deltav.budget"],
+      "showBudget": true
+    },
+    {
+      "heading": "Max-Q and the throttle bucket",
+      "body": "Dynamic pressure q = ½ρv² starts at zero (no speed) and ends near zero (no air); in between, around T+65 s, it peaks. Max-Q is the structural sizing case for the fairing and tank walls — the moment the vehicle is being sandblasted hardest by its own velocity — and guidance briefly throttles the engines so the peak stays inside the envelope. It is also why the vehicle stays nearly zero-angle-of-attack down low: at hundreds of knots, even a few degrees of sideslip multiplies the bending loads.",
+      "claims": ["trajectory.maxq"],
+      "showEvents": true
+    },
+    {
+      "heading": "Steering without air",
+      "body": "Fins would be dead weight for 97% of this flight. Control authority comes from vectoring the engines a few degrees about the vehicle's center of mass — the six outer engines below, the single gimballed vacuum engine above — with cold-gas RCS pods handling roll and the coast phases when no main engine burns.",
+      "claims": ["rcs.attitude"]
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [26, 8, 32], "target": [0, 14, 0] },
+    "end": { "position": [18, 34, 22], "target": [0, 30, 0] }
+  },
+  "sceneState": {
+    "plume": { "stage1": true },
+    "ground": false
+  }
+}

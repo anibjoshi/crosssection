@@ -1,0 +1,36 @@
+{
+  "id": "engines",
+  "order": 4,
+  "title": "Ignition",
+  "question": "How do you throw three tonnes of matter per second?",
+  "narrative": "Seven engines light in a staged sequence, and the machine that looked like architecture becomes something else. Each engine is a pump problem wearing a flame: turbopumps the size of dustbins force more than a tonne of propellant per second — combined — into combustion chambers at pressures no tank could ever hold, and the converging–diverging bells beneath convert that fury into a 2.9-kilometer-per-second exhaust jet. The rocket doesn't push on the pad, or the smoke, or the air. It pushes on the exhaust itself — and rises.",
+  "claims": ["rocket.thrust-equation", "rocket.momentum", "engine.gas-generator"],
+  "deepDive": [
+    {
+      "heading": "Thrust, itemized",
+      "body": "F = ṁVₑ + (pₑ − p₀)Aₑ. At liftoff the seven engines produce 3,290 kN against the vehicle's 2,467 kN of weight — thrust-to-weight 1.33, so the net upward acceleration starts at 0.33 g and grows relentlessly as 1.18 tonnes of propellant leave the vehicle every second. The pressure term explains the two ratings in the table: as ambient p₀ fades with altitude, the same engine gains ~9% thrust between the pad and vacuum for free.",
+      "claims": ["rocket.thrust-equation"],
+      "showStages": true
+    },
+    {
+      "heading": "The pump problem",
+      "body": "A rocket engine is limited less by making fire than by feeding it. Chamber pressure of ~100 bar must be exceeded by the propellant supply, and gravity-fed tanks manage only a few bar — hence turbopumps. In the CS-470's gas-generator cycle, roughly 3% of the propellant burns in a small, deliberately fuel-rich pre-burner whose gas spins the pump turbine and then exits overboard through a separate duct, unburned energy and all. Closed cycles recover that loss; the gas generator accepts it in exchange for an engine you can develop, throttle, and reuse without heroics.",
+      "claims": ["engine.gas-generator"]
+    },
+    {
+      "heading": "Why seven small engines instead of one large",
+      "body": "Clustering trades peak simplicity for control authority and graceful degradation: six gimbaled engines steer the vehicle without fins, production runs on one engine design for both stages' powerheads, and the loss of a single engine early in flight costs margin rather than the mission. The cost is plumbing complexity and the base-heating problem of seven interacting plumes — engineering chooses its poison.",
+      "claims": ["rocket.momentum"]
+    }
+  ],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [10, 2.5, 12], "target": [0, 1.5, 0] },
+    "end": { "position": [5.5, 0.8, 7], "target": [0, 1.3, 0] }
+  },
+  "sceneState": {
+    "highlight": ["s1-engines"],
+    "plume": { "stage1": true, "ramp": true },
+    "ground": true
+  }
+}

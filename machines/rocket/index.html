@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crosssection — Two Stages to Orbit</title>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <header id="masthead">
+      <span class="brand">CROSSSECTION</span>
+      <span class="engine-name">CSR-2 · a fictional two-stage kerolox rocket to low Earth orbit</span>
+    </header>
+    <nav id="mode-toggle" aria-label="Audience mode">
+      <button data-mode="overview">Overview</button>
+      <button data-mode="engineering">Engineering</button>
+    </nav>
+    <div id="station-hud" hidden></div>
+    <aside id="panel" aria-live="polite"></aside>
+    <nav id="dots" aria-label="Chapters"></nav>
+    <div id="scroll-hint">scroll&nbsp;&darr;</div>
+    <div id="scroll-space" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
