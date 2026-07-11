@@ -1,0 +1,23 @@
+{
+  "id": "combustor",
+  "order": 5,
+  "title": "Inside the fire",
+  "question": "Why doesn't the combustion blow back out the front?",
+  "narrative": "Between these fourteen injectors, fuel mist burns in one continuous, anchored flame — not a series of explosions. The compressor upstream holds the door shut: air pressure is highest at the combustor's entrance, so the burning gas can only move rearward, downhill in pressure, toward the turbine. And only part of the air is actually burned. The rest streams through holes in the liner walls, wrapping the flame in a moving blanket of cooler air that the metal hides behind.",
+  "claims": ["combustor.continuous", "combustor.cooling-dilution"],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [0.85, 0.35, 2.35], "target": [0, 0, 3.3] },
+    "end": { "position": [0.5, 0.2, 2.95], "target": [0, 0.05, 3.45] }
+  },
+  "sceneState": {
+    "opacity": {
+      "nacelle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0.05, "pylon": 0,
+      "combustor-casing": 0.15, "accessory-gearbox": 0, "starter": 0,
+      "fan": 0.06, "lpc": 0.08, "lpc-stators": 0, "hpc": 0.12, "hpc-stators": 0,
+      "lpt": 0.35, "lpt-stators": 0.12, "bearings": 0.25, "sensors": 0.3
+    },
+    "highlight": ["combustor-liner", "fuel-injectors"],
+    "airflow": { "visible": false, "speed": 1, "split": true }
+  }
+}

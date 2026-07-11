@@ -1,0 +1,16 @@
+{
+  "id": "cruise",
+  "order": 1,
+  "title": "The engine at cruise",
+  "question": "Why is this giant fan here?",
+  "narrative": "Ten kilometers up, this machine hangs from the wing doing something counterintuitive: most of the air it swallows never touches fire. Watch the particles — the blue stream pours around the core, not through it. The huge fan at the front is not decoration and not just an intake. It IS the engine's main propeller, and the hot machinery buried in the middle exists mostly to spin it.",
+  "claims": ["turbofan.architecture", "turbofan.bypass-thrust"],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [5.5, 2.2, -3.2], "target": [0, 0, 2.6] },
+    "end": { "position": [6.2, 1.4, 1.2], "target": [0, 0, 2.8] }
+  },
+  "sceneState": {
+    "airflow": { "visible": true, "speed": 1, "split": true }
+  }
+}

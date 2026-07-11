@@ -1,0 +1,25 @@
+{
+  "id": "turbine-blade",
+  "order": 7,
+  "title": "The blade that shouldn't exist",
+  "question": "Why don't the turbine blades melt?",
+  "narrative": "The gas hitting the first turbine rows can be hotter than the melting point of the metal they are made from. The blades survive by never truly touching that gas: cooler air, borrowed from the compressor, flows through serpentine passages inside each blade and bleeds out through rows of tiny holes, forming a thin moving film that shields the surface. Every blade is simultaneously an engine part and its own air-conditioning system. A full cutaway of these internal passages is this experience's next act.",
+  "claims": ["turbine.blade-cooling", "turbine.energy-extraction"],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [1.3, 0.5, 3.3], "target": [0.1, 0.05, 3.85] },
+    "end": { "position": [0.75, 0.3, 3.6], "target": [0.2, 0.1, 3.88] }
+  },
+  "sceneState": {
+    "opacity": {
+      "nacelle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0, "pylon": 0,
+      "combustor-casing": 0.06, "combustor-liner": 0.15, "fuel-injectors": 0.2,
+      "lpc": 0.1, "lpc-stators": 0, "hpc": 0.1, "hpc-stators": 0,
+      "lpt": 0.15, "lpt-stators": 0.1, "accessory-gearbox": 0, "starter": 0,
+      "fan": 0.05, "bypass-nozzle": 0, "sensors": 0.3
+    },
+    "highlight": ["hpt", "hpt-stators"],
+    "spools": { "n1": 0.1, "n2": 0.25 },
+    "airflow": { "visible": false, "speed": 1, "split": true }
+  }
+}

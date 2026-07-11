@@ -1,0 +1,18 @@
+{
+  "id": "two-streams",
+  "order": 2,
+  "title": "Two rivers of air",
+  "question": "Where does all the air go?",
+  "narrative": "With the nacelle ghosted away, the split is visible. Roughly nine parts of air take the cool blue path through the bypass duct for every one part that enters the core. The bypass stream is barely accelerated but enormous; the core stream is small but leaves fast and hot. Adding a gentle push to a huge mass of air is the fuel-efficient way to make thrust at airliner speeds — that is the entire business case for the big fan.",
+  "claims": ["turbofan.bypass-thrust", "fan.propulsive-efficiency", "thrust.newton"],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [4.8, 1.4, 2.4], "target": [0, 0, 2.6] },
+    "end": { "position": [3.6, 0.8, 3.6], "target": [0, 0, 2.8] }
+  },
+  "sceneState": {
+    "opacity": { "nacelle": 0.06, "fan-case": 0.25 },
+    "highlight": ["bypass-duct", "core-cowl"],
+    "airflow": { "visible": true, "speed": 1, "split": true }
+  }
+}

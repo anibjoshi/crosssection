@@ -1,0 +1,203 @@
+[
+  {
+    "id": "turbofan.architecture",
+    "claim": "A turbofan is a gas-turbine core surrounded by a large fan at the front, with the fan driven by an additional turbine at the rear through a second, concentric shaft.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Propulsion: Turbofan Thrust",
+        "section": "Turbofan Thrust",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/turbfan.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Gas Turbine Propulsion",
+        "section": "Gas Turbine Propulsion",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/turbine-engines/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["fan_rotor", "lp_shaft", "lpt_rotor_*", "core_cowl"]
+  },
+  {
+    "id": "turbofan.bypass-thrust",
+    "claim": "A turbofan produces thrust from both streams: part from air accelerated by the fan through the bypass duct, and part from the core exhaust. In a high-bypass engine most of the inlet air takes the bypass path.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Propulsion: Turbofan Thrust",
+        "section": "Turbofan Thrust",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/turbfan.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["bypass_duct", "bypass_nozzle", "core_nozzle", "fan_rotor"]
+  },
+  {
+    "id": "fan.propulsive-efficiency",
+    "claim": "At airliner speeds it is more fuel-efficient to accelerate a large mass of air by a small amount than a small mass by a large amount; the fan and bypass stream exist to do exactly that.",
+    "level": "qualitative",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Propulsion: Turbofan Thrust",
+        "section": "Turbofan Thrust — fuel efficiency of turbofans vs. turbojets",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/turbfan.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["fan_rotor", "bypass_duct"]
+  },
+  {
+    "id": "thrust.newton",
+    "claim": "Thrust is a reaction force: the engine accelerates a mass of air rearward, and the momentum change of that air (mass flow rate times velocity change) pushes the aircraft forward.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Thrust Equation",
+        "section": "General Thrust Equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["fan_rotor", "core_nozzle", "bypass_nozzle"]
+  },
+  {
+    "id": "stations.numbering",
+    "claim": "Positions along the engine flow path are labeled with standard station numbers (2 at the fan face, 3 at compressor exit, 4 at combustor exit, 5 at turbine exit, 8 at the nozzle throat), which lets every quantity be tied to a location.",
+    "level": "intermediate",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, EngineSim (station-numbered engine simulator)",
+        "section": "EngineSim",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/enginesim/",
+        "accessed": "2026-07-10",
+        "status": "needs-verification"
+      }
+    ],
+    "sceneNodes": ["fan_rotor", "hpc_rotor_*", "combustor_liner", "lpt_rotor_*", "core_nozzle"]
+  },
+  {
+    "id": "compressor.rotor-stator",
+    "claim": "Rotating blade rows add energy to the airflow, while stationary vane rows redirect and diffuse it — converting velocity into pressure — before handing it to the next stage.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: turbine engine compressor section",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpc_rotor_*", "hpc_stator_*", "lpc_rotor_*", "lpc_stator_*"]
+  },
+  {
+    "id": "compressor.area-contraction",
+    "claim": "As pressure rises stage by stage, the air occupies less volume, so the compressor's annular flow path narrows from front to back.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: axial-flow compressors",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpc_rotor_*", "hpc_stator_*"]
+  },
+  {
+    "id": "combustor.continuous",
+    "claim": "Combustion in a gas turbine is continuous, not a sequence of explosions: fuel is sprayed and burned in a steadily flowing stream of compressed air.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: combustion section",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["combustor_liner", "fuel_injector_*"]
+  },
+  {
+    "id": "combustor.cooling-dilution",
+    "claim": "Only part of the core airflow is burned with fuel in the liner's primary zone; the rest enters through liner holes downstream to cool the liner walls and dilute the gas to a temperature the turbine can survive.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: combustion section",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["combustor_liner", "combustor_casing", "fuel_injector_*"]
+  },
+  {
+    "id": "turbine.energy-extraction",
+    "claim": "The turbines exist to power the machinery: they extract energy from the hot gas to drive the compressors and fan through the shafts, leaving the remaining energy to produce exhaust thrust.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: turbine section",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Aeronautics: Gas Turbine Parts",
+        "section": "Turbines",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/gas-turbine-parts/",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpt_rotor_*", "lpt_rotor_*", "lp_shaft", "hp_shaft"]
+  },
+  {
+    "id": "spools.two",
+    "claim": "The engine has two mechanically independent spools: the fan and booster turn with the low-pressure turbine on the inner shaft, while the high-pressure compressor turns with the high-pressure turbine on a hollow shaft around it — each at its own best speed.",
+    "level": "introductory",
+    "sources": [
+      {
+        "title": "NASA Glenn Research Center, Beginner's Guide to Propulsion: Turbofan Thrust",
+        "section": "Turbofan Thrust — two-spool arrangement",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/BGP/turbfan.html",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      },
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: dual-spool axial-flow compressors",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["lp_shaft", "hp_shaft", "fan_rotor", "hpc_rotor_*", "hpt_rotor_*", "lpt_rotor_*"]
+  },
+  {
+    "id": "turbine.blade-cooling",
+    "claim": "Gas leaving the combustor can be hotter than the melting point of turbine-blade alloys; blades survive because cooler air bled from the compressor flows through internal passages and out over the blade surface as a protective film.",
+    "level": "qualitative",
+    "sources": [
+      {
+        "title": "FAA-H-8083-32B, Aviation Maintenance Technician Handbook — Powerplant",
+        "section": "Chapter 1, Aircraft Engines: turbine section and blade cooling",
+        "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-32b-chapter-1-aircraft-engines",
+        "accessed": "2026-07-10",
+        "status": "verified"
+      }
+    ],
+    "sceneNodes": ["hpt_rotor_*", "hpt_stator_*"]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "takeoff",
+  "order": 8,
+  "title": "Reassemble. Push the levers forward.",
+  "question": "What does takeoff power actually look like?",
+  "narrative": "Everything snaps back into place, and the whole machine leans into its work. Fuel flow rises, the core spool accelerates first, the fan follows, and the two rivers of air become torrents. Every piece you have met is now doing its one job at maximum effort: rotors adding energy, stators trading speed for pressure, the liner holding a continuous flame, the turbines skimming off power for the fan. The result is disarmingly simple — a very large mass of air, moving rearward a little faster than before. That is all thrust has ever been.",
+  "claims": ["thrust.newton", "turbofan.bypass-thrust"],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [6.5, 2.0, -3.8], "target": [0, 0, 2.7] },
+    "end": { "position": [4.4, 1.1, -2.6], "target": [0, 0, 2.4] }
+  },
+  "sceneState": {
+    "spools": { "n1": 0.7, "n2": 1.6, "rampTo": { "n1": 2.6, "n2": 4.6 } },
+    "airflow": { "visible": true, "speed": 1, "split": true }
+  }
+}

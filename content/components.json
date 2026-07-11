@@ -1,0 +1,287 @@
+{
+  "engine": {
+    "id": "cst-900",
+    "name": "CST-900",
+    "description": "A fictional, technically credible two-spool high-bypass turbofan. Proportions and architecture are plausible for a modern single-aisle airliner engine; no geometry is copied from any commercial product.",
+    "bypassRatioNominal": 9,
+    "axis": "z",
+    "flowDirection": "+z",
+    "units": "meters",
+    "overallLength": 5.9,
+    "fanRadius": 1.5
+  },
+  "stations": [
+    { "id": "0", "z": -0.8, "label": "Free stream" },
+    { "id": "1", "z": 0.05, "label": "Inlet" },
+    { "id": "2", "z": 0.66, "label": "Fan face" },
+    { "id": "13", "z": 1.1, "label": "Bypass duct entry" },
+    { "id": "2.5", "z": 1.87, "label": "LPC exit / HPC inlet" },
+    { "id": "3", "z": 3.05, "label": "Compressor exit" },
+    { "id": "4", "z": 3.66, "label": "Combustor exit / HPT inlet" },
+    { "id": "4.5", "z": 4.05, "label": "HPT exit / LPT inlet" },
+    { "id": "5", "z": 4.88, "label": "LPT exit" },
+    { "id": "8", "z": 5.65, "label": "Core nozzle throat" }
+  ],
+  "components": [
+    {
+      "id": "nacelle",
+      "name": "Nacelle",
+      "spool": "static",
+      "section": "external",
+      "description": "Aerodynamic outer cowl. Forms the inlet lip and the outer wall of the bypass duct.",
+      "stations": ["1"],
+      "nodes": [{ "pattern": "nacelle", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": -0.2, "zEnd": 4.4, "rStart": 1.72, "rEnd": 1.52, "color": "#b8bec7", "roughness": 0.35 }
+    },
+    {
+      "id": "fan-case",
+      "name": "Fan case",
+      "spool": "static",
+      "section": "cold",
+      "description": "Containment case surrounding the fan; designed to retain a released blade.",
+      "stations": ["2"],
+      "nodes": [{ "pattern": "fan_case", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 0.35, "zEnd": 1.05, "rStart": 1.6, "rEnd": 1.6, "color": "#8d949e", "roughness": 0.5 }
+    },
+    {
+      "id": "fan",
+      "name": "Fan",
+      "spool": "n1",
+      "section": "cold",
+      "description": "Single wide-chord fan stage. Accelerates the entire inlet mass flow; most of it continues into the bypass duct.",
+      "stations": ["2"],
+      "nodes": [
+        { "pattern": "fan_spinner", "count": 1 },
+        { "pattern": "fan_rotor", "count": 1 }
+      ],
+      "placeholder": {
+        "type": "bladeRows", "role": "rotor", "zStart": 0.72, "zEnd": 0.72, "rows": 1,
+        "rInner": 0.3, "rOuterStart": 1.5, "rOuterEnd": 1.5, "blades": 22, "chord": 0.3,
+        "color": "#aeb8c4", "spinner": { "zStart": 0.28, "zEnd": 0.72, "rStart": 0.02, "rEnd": 0.3 }
+      }
+    },
+    {
+      "id": "bypass-duct",
+      "name": "Bypass duct",
+      "spool": "static",
+      "section": "cold",
+      "description": "Annular duct between the core cowl and nacelle carrying the fan (bypass) stream to the bypass nozzle.",
+      "stations": ["13"],
+      "nodes": [{ "pattern": "bypass_duct", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 1.05, "zEnd": 4.2, "rStart": 1.5, "rEnd": 1.36, "color": "#5b7fa6", "roughness": 0.6, "opacity": 0.25 }
+    },
+    {
+      "id": "core-cowl",
+      "name": "Core cowl",
+      "spool": "static",
+      "section": "core",
+      "description": "Inner wall of the bypass duct; encloses the gas-generator core.",
+      "stations": [],
+      "nodes": [{ "pattern": "core_cowl", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 1.05, "zEnd": 4.6, "rStart": 0.62, "rEnd": 0.52, "color": "#9aa1aa", "roughness": 0.45 }
+    },
+    {
+      "id": "lpc",
+      "name": "Low-pressure compressor (booster)",
+      "spool": "n1",
+      "section": "core",
+      "description": "Three booster stages on the low-pressure spool that supercharge the core stream before the HPC.",
+      "stations": ["13", "2.5"],
+      "nodes": [{ "pattern": "lpc_rotor_{i}", "count": 3 }],
+      "placeholder": { "type": "bladeRows", "role": "rotor", "zStart": 1.15, "zEnd": 1.7, "rows": 3, "rInner": 0.28, "rOuterStart": 0.56, "rOuterEnd": 0.5, "blades": 38, "chord": 0.09, "color": "#9fb2c8" }
+    },
+    {
+      "id": "lpc-stators",
+      "name": "LPC stator vanes",
+      "spool": "static",
+      "section": "core",
+      "description": "Stationary vane rows between the booster rotors; straighten and diffuse the flow for the next stage.",
+      "stations": [],
+      "nodes": [{ "pattern": "lpc_stator_{i}", "count": 3 }],
+      "placeholder": { "type": "bladeRows", "role": "stator", "zStart": 1.24, "zEnd": 1.79, "rows": 3, "rInner": 0.28, "rOuterStart": 0.55, "rOuterEnd": 0.5, "blades": 42, "chord": 0.07, "color": "#7c8894" }
+    },
+    {
+      "id": "hpc",
+      "name": "High-pressure compressor",
+      "spool": "n2",
+      "section": "core",
+      "description": "Nine axial stages on the high-pressure spool. Flow area shrinks stage by stage as pressure rises.",
+      "stations": ["2.5", "3"],
+      "nodes": [{ "pattern": "hpc_rotor_{i}", "count": 9 }],
+      "placeholder": { "type": "bladeRows", "role": "rotor", "zStart": 1.95, "zEnd": 3.0, "rows": 9, "rInner": 0.22, "rOuterStart": 0.46, "rOuterEnd": 0.3, "blades": 52, "chord": 0.06, "color": "#c2c8d0" }
+    },
+    {
+      "id": "hpc-stators",
+      "name": "HPC stator vanes",
+      "spool": "static",
+      "section": "core",
+      "description": "Stationary vane rows between HPC rotors; convert swirl and velocity into static pressure.",
+      "stations": [],
+      "nodes": [{ "pattern": "hpc_stator_{i}", "count": 9 }],
+      "placeholder": { "type": "bladeRows", "role": "stator", "zStart": 2.015, "zEnd": 3.065, "rows": 9, "rInner": 0.22, "rOuterStart": 0.45, "rOuterEnd": 0.3, "blades": 58, "chord": 0.05, "color": "#7c8894" }
+    },
+    {
+      "id": "combustor-casing",
+      "name": "Combustor casing",
+      "spool": "static",
+      "section": "hot",
+      "description": "Pressure vessel around the combustion section; carries the highest pressure in the engine.",
+      "stations": ["3", "4"],
+      "nodes": [{ "pattern": "combustor_casing", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 3.08, "zEnd": 3.68, "rStart": 0.5, "rEnd": 0.46, "color": "#8f8a80", "roughness": 0.5 }
+    },
+    {
+      "id": "combustor-liner",
+      "name": "Combustor liner",
+      "spool": "static",
+      "section": "hot",
+      "description": "Annular liner where continuous combustion takes place; perforated so most core air enters gradually for cooling and dilution.",
+      "stations": ["4"],
+      "nodes": [{ "pattern": "combustor_liner", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 3.14, "zEnd": 3.62, "rStart": 0.39, "rEnd": 0.34, "color": "#b06a3a", "roughness": 0.7, "emissive": "#ff5a00", "emissiveIntensity": 0.35 }
+    },
+    {
+      "id": "fuel-injectors",
+      "name": "Fuel injectors",
+      "spool": "static",
+      "section": "hot",
+      "description": "Ring of injectors that atomize fuel into the primary zone of the liner.",
+      "stations": ["4"],
+      "nodes": [{ "pattern": "fuel_injector_{i}", "count": 14 }],
+      "placeholder": { "type": "radialArray", "z": 3.16, "radius": 0.37, "count": 14, "size": [0.05, 0.05, 0.14], "color": "#d0a34a" }
+    },
+    {
+      "id": "hpt-stators",
+      "name": "HPT nozzle guide vanes",
+      "spool": "static",
+      "section": "hot",
+      "description": "First stationary vanes after the combustor; accelerate and aim the hot gas onto the HPT rotors. The hottest fixed parts in the engine.",
+      "stations": ["4"],
+      "nodes": [{ "pattern": "hpt_stator_{i}", "count": 2 }],
+      "placeholder": { "type": "bladeRows", "role": "stator", "zStart": 3.7, "zEnd": 3.9, "rows": 2, "rInner": 0.24, "rOuterStart": 0.4, "rOuterEnd": 0.41, "blades": 44, "chord": 0.06, "color": "#a2793f" }
+    },
+    {
+      "id": "hpt",
+      "name": "High-pressure turbine",
+      "spool": "n2",
+      "section": "hot",
+      "description": "Two stages that extract energy from the hot gas to drive the HPC through the high-pressure shaft.",
+      "stations": ["4", "4.5"],
+      "nodes": [{ "pattern": "hpt_rotor_{i}", "count": 2 }],
+      "placeholder": { "type": "bladeRows", "role": "rotor", "zStart": 3.8, "zEnd": 4.0, "rows": 2, "rInner": 0.24, "rOuterStart": 0.4, "rOuterEnd": 0.42, "blades": 46, "chord": 0.06, "color": "#c08a4a" }
+    },
+    {
+      "id": "lpt-stators",
+      "name": "LPT stator vanes",
+      "spool": "static",
+      "section": "hot",
+      "description": "Stationary vane rows between LPT rotors.",
+      "stations": [],
+      "nodes": [{ "pattern": "lpt_stator_{i}", "count": 5 }],
+      "placeholder": { "type": "bladeRows", "role": "stator", "zStart": 4.08, "zEnd": 4.78, "rows": 5, "rInner": 0.26, "rOuterStart": 0.44, "rOuterEnd": 0.58, "blades": 64, "chord": 0.05, "color": "#8a7663" }
+    },
+    {
+      "id": "lpt",
+      "name": "Low-pressure turbine",
+      "spool": "n1",
+      "section": "hot",
+      "description": "Five stages that extract the remaining energy to drive the fan and booster through the low-pressure shaft.",
+      "stations": ["4.5", "5"],
+      "nodes": [{ "pattern": "lpt_rotor_{i}", "count": 5 }],
+      "placeholder": { "type": "bladeRows", "role": "rotor", "zStart": 4.15, "zEnd": 4.85, "rows": 5, "rInner": 0.26, "rOuterStart": 0.45, "rOuterEnd": 0.6, "blades": 60, "chord": 0.06, "color": "#a8845a" }
+    },
+    {
+      "id": "lp-shaft",
+      "name": "Low-pressure shaft (N1)",
+      "spool": "n1",
+      "section": "core",
+      "description": "Inner shaft connecting fan and booster to the low-pressure turbine. Runs the full length of the core, inside the high-pressure shaft.",
+      "stations": [],
+      "nodes": [{ "pattern": "lp_shaft", "count": 1 }],
+      "placeholder": { "type": "shaft", "zStart": 0.5, "zEnd": 4.9, "radius": 0.055, "color": "#5aa2e0", "roughness": 0.35 }
+    },
+    {
+      "id": "hp-shaft",
+      "name": "High-pressure shaft (N2)",
+      "spool": "n2",
+      "section": "core",
+      "description": "Hollow outer shaft connecting the HPC to the HPT. Rotates concentrically around the low-pressure shaft, at a different speed.",
+      "stations": [],
+      "nodes": [{ "pattern": "hp_shaft", "count": 1 }],
+      "placeholder": { "type": "shaft", "zStart": 1.9, "zEnd": 4.0, "radius": 0.1, "color": "#e06a5a", "roughness": 0.35 }
+    },
+    {
+      "id": "bearings",
+      "name": "Main bearings",
+      "spool": "static",
+      "section": "core",
+      "description": "Rolling-element bearings that locate both shafts inside the static structure.",
+      "stations": [],
+      "nodes": [{ "pattern": "bearing_{i}", "count": 5 }],
+      "placeholder": { "type": "torusSet", "zList": [0.55, 1.85, 3.05, 4.0, 4.9], "radius": 0.14, "tube": 0.028, "color": "#d8d4c8" }
+    },
+    {
+      "id": "core-nozzle",
+      "name": "Core nozzle & exhaust plug",
+      "spool": "static",
+      "section": "hot",
+      "description": "Converging duct and central plug that accelerate the core exhaust.",
+      "stations": ["5", "8"],
+      "nodes": [
+        { "pattern": "core_nozzle", "count": 1 },
+        { "pattern": "exhaust_plug", "count": 1 }
+      ],
+      "placeholder": { "type": "shell", "zStart": 4.9, "zEnd": 5.7, "rStart": 0.5, "rEnd": 0.33, "color": "#6e6862", "roughness": 0.4, "plug": { "zStart": 4.9, "zEnd": 5.9, "rStart": 0.22, "rEnd": 0.02 } }
+    },
+    {
+      "id": "bypass-nozzle",
+      "name": "Bypass nozzle",
+      "spool": "static",
+      "section": "cold",
+      "description": "Annular exit at the nacelle trailing edge where the bypass stream leaves the engine — the source of most of the thrust.",
+      "stations": [],
+      "nodes": [{ "pattern": "bypass_nozzle", "count": 1 }],
+      "placeholder": { "type": "shell", "zStart": 4.2, "zEnd": 4.52, "rStart": 1.4, "rEnd": 1.28, "color": "#7e8791", "roughness": 0.4 }
+    },
+    {
+      "id": "accessory-gearbox",
+      "name": "Accessory gearbox",
+      "spool": "static",
+      "section": "external",
+      "description": "Gearbox driven off the high-pressure shaft via a tower shaft; powers pumps and generators, and accepts starter torque.",
+      "stations": [],
+      "nodes": [{ "pattern": "accessory_gearbox", "count": 1 }],
+      "placeholder": { "type": "box", "center": [0, -1.68, 0.95], "size": [0.55, 0.26, 0.65], "color": "#6f7680" }
+    },
+    {
+      "id": "starter",
+      "name": "Starter",
+      "spool": "static",
+      "section": "external",
+      "description": "Air-turbine starter on the gearbox; spins the high-pressure spool for engine start.",
+      "stations": [],
+      "nodes": [{ "pattern": "starter", "count": 1 }],
+      "placeholder": { "type": "box", "center": [0.32, -1.64, 1.38], "size": [0.22, 0.22, 0.3], "color": "#5f6670" }
+    },
+    {
+      "id": "pylon",
+      "name": "Pylon connection",
+      "spool": "static",
+      "section": "external",
+      "description": "Structure transferring engine thrust and weight to the wing.",
+      "stations": [],
+      "nodes": [{ "pattern": "pylon", "count": 1 }],
+      "placeholder": { "type": "box", "center": [0, 1.78, 2.6], "size": [0.32, 0.85, 2.2], "color": "#aab0b8" }
+    },
+    {
+      "id": "sensors",
+      "name": "EGT sensors",
+      "spool": "static",
+      "section": "hot",
+      "description": "Exhaust-gas-temperature probes between the turbines; a primary health indicator for the whole engine.",
+      "stations": ["4.5"],
+      "nodes": [{ "pattern": "sensor_egt_{i}", "count": 6 }],
+      "placeholder": { "type": "radialArray", "z": 4.05, "radius": 0.46, "count": 6, "size": [0.03, 0.03, 0.12], "color": "#d8c860" }
+    }
+  ]
+}

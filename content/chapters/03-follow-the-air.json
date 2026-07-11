@@ -1,0 +1,17 @@
+{
+  "id": "follow-the-air",
+  "order": 3,
+  "title": "Ride one parcel of air",
+  "question": "What happens to air that enters the core?",
+  "narrative": "Shrink down and ride the core stream. Past the fan (station 2), through the booster and into the high-pressure compressor, the air is squeezed into a narrowing corridor. At the combustor (station 4) it picks up energy from burning fuel, then gives most of that energy back to the turbines before escaping out the nozzle (station 8). Engineers number these waypoints so that every pressure and temperature has an address along the journey you are taking right now.",
+  "claims": ["stations.numbering", "thrust.newton"],
+  "camera": {
+    "mode": "travel",
+    "start": { "position": [1.1, 0.4, -1.4], "target": [0, 0, 0] },
+    "travel": { "zFrom": -1.4, "zTo": 6.2, "offset": [1.1, 0.35] }
+  },
+  "sceneState": {
+    "opacity": { "nacelle": 0.05, "fan-case": 0.1, "bypass-duct": 0.08, "core-cowl": 0.12, "combustor-casing": 0.25, "pylon": 0.05 },
+    "airflow": { "visible": true, "speed": 0.45, "split": true }
+  }
+}

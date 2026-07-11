@@ -1,0 +1,23 @@
+{
+  "id": "two-spools",
+  "order": 6,
+  "title": "One engine, two spools",
+  "question": "How can concentric shafts rotate at different speeds?",
+  "narrative": "Strip everything static away and the engine resolves into two machines that never touch. The blue spool: fan, booster, and the rear turbine stages, joined by the long inner shaft, turning relatively slowly because the fan tips must stay below damaging speeds. The red spool: the high-pressure compressor and turbine on a short hollow shaft spinning around the first — much faster, because its small blades want speed. Each spool finds its own natural pace, connected to the other by nothing but flowing gas.",
+  "claims": ["spools.two", "turbine.energy-extraction"],
+  "camera": {
+    "mode": "orbit",
+    "start": { "position": [4.6, 2.0, 0.8], "target": [0, 0, 2.7] },
+    "end": { "position": [4.2, 1.2, 4.4], "target": [0, 0, 2.8] }
+  },
+  "sceneState": {
+    "opacity": {
+      "nacelle": 0, "fan-case": 0, "bypass-duct": 0, "core-cowl": 0, "pylon": 0,
+      "combustor-casing": 0.05, "combustor-liner": 0.1, "fuel-injectors": 0,
+      "lpc-stators": 0, "hpc-stators": 0, "hpt-stators": 0, "lpt-stators": 0,
+      "accessory-gearbox": 0, "starter": 0, "sensors": 0, "bypass-nozzle": 0, "core-nozzle": 0.08, "bearings": 0.5
+    },
+    "spoolFocus": true,
+    "airflow": { "visible": false, "speed": 1, "split": true }
+  }
+}

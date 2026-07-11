@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crosssection/chapter",
+  "title": "Chapter",
+  "type": "object",
+  "required": ["id", "order", "title", "question", "narrative", "claims", "camera", "sceneState"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "order": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string" },
+    "question": { "type": "string", "description": "The hook question this chapter answers." },
+    "narrative": { "type": "string", "minLength": 50 },
+    "claims": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "camera": {
+      "type": "object",
+      "required": ["mode", "start"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["orbit", "travel"] },
+        "start": { "$ref": "#/$defs/pose" },
+        "end": { "$ref": "#/$defs/pose" },
+        "travel": {
+          "type": "object",
+          "description": "For mode=travel: camera rides alongside the flow from zFrom to zTo.",
+          "required": ["zFrom", "zTo", "offset"],
+          "properties": {
+            "zFrom": { "type": "number" },
+            "zTo": { "type": "number" },
+            "offset": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        }
+      }
+    },
+    "sceneState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opacity": {
+          "type": "object",
+          "description": "Component id -> opacity 0..1. Unlisted components stay at 1.",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "highlight": { "type": "array", "items": { "type": "string" } },
+        "explode": {
+          "type": "object",
+          "required": ["components", "amount"],
+          "properties": {
+            "components": { "type": "array", "items": { "type": "string" } },
+            "amount": { "type": "number" }
+          }
+        },
+        "spools": {
+          "type": "object",
+          "properties": {
+            "n1": { "type": "number" },
+            "n2": { "type": "number" },
+            "rampTo": {
+              "type": "object",
+              "properties": { "n1": { "type": "number" }, "n2": { "type": "number" } }
+            }
+          }
+        },
+        "airflow": {
+          "type": "object",
+          "properties": {
+            "visible": { "type": "boolean" },
+            "speed": { "type": "number" },
+            "split": { "type": "boolean" }
+          }
+        },
+        "spoolFocus": {
+          "type": "boolean",
+          "description": "Chapter 6 behavior: first half of scroll highlights the N1 spool, second half N2."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pose": {
+      "type": "object",
+      "required": ["position", "target"],
+      "properties": {
+        "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "target": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+      }
+    }
+  }
+}

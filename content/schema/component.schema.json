@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crosssection/components",
+  "title": "Component graph",
+  "type": "object",
+  "required": ["engine", "stations", "components"],
+  "properties": {
+    "engine": {
+      "type": "object",
+      "required": ["id", "name", "description", "axis", "units"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "axis": { "const": "z" },
+        "units": { "const": "meters" }
+      }
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "z", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "z": { "type": "number" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "spool", "section", "description", "nodes", "placeholder"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "spool": { "enum": ["n1", "n2", "static"] },
+          "section": { "enum": ["external", "cold", "core", "hot"] },
+          "description": { "type": "string", "minLength": 10 },
+          "stations": { "type": "array", "items": { "type": "string" } },
+          "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["pattern", "count"],
+              "properties": {
+                "pattern": { "type": "string", "pattern": "^[a-z0-9_]+(\\{i\\})?[a-z0-9_]*$" },
+                "count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "placeholder": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "enum": ["shell", "bladeRows", "shaft", "box", "radialArray", "torusSet"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
